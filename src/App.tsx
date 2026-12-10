@@ -2107,7 +2107,7 @@ export default function App() {
                                 {t('category')}
                               </label>
                               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
-                                {Object.keys(ATTRIBUTE_DATA).map(cat => (
+                                {Object.keys(ATTRIBUTE_DATA).filter(cat => ATTRIBUTE_DATA[cat] && ATTRIBUTE_DATA[cat].length > 0).map(cat => (
                                   <button 
                                     key={cat} 
                                     onClick={() => {
