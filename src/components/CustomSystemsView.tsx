@@ -15,6 +15,7 @@ interface CustomSystemsViewProps {
 export function CustomSystemsView({ language }: CustomSystemsViewProps) {
   const [selectedSystem, setSelectedSystem] = useState<string | null>(null);
   const [attrFilter, setAttrFilter] = useState('');
+  const [charmSearch, setCharmSearch] = useState('');
   const navigate = useNavigate();
 
   const renderNavHeader = (action?: { label: string; to: string }) => (
@@ -1400,6 +1401,259 @@ export function CustomSystemsView({ language }: CustomSystemsViewProps) {
     );
   };
 
+  // -------------------------------------------------------------
+  // 9. BESTIARY (CORRUPTED), BOSSTIARY & CHARMS REWORK
+  // -------------------------------------------------------------
+  const renderBestiaryCharms = () => {
+    const action = { label: language === 'pt' ? 'Abrir Cyclopedia / Bestiário' : 'Open Cyclopedia / Bestiary', to: '/wiki/server/criaturas' };
+
+    const CORRUPTED_TIERS = [
+      { cls: 0, energy: 'Tiny', pts: '0 - 1' },
+      { cls: 1, energy: 'Faint', pts: '1' },
+      { cls: 2, energy: 'Minor', pts: '1 - 2' },
+      { cls: 3, energy: 'Moderate', pts: '2 - 3' },
+      { cls: 4, energy: 'Strong', pts: '3 - 4' },
+      { cls: 5, energy: 'Powerful', pts: '4 - 5' },
+      { cls: 6, energy: 'Immense', pts: '5 - 6' },
+      { cls: 7, energy: 'Overwhelming', pts: '6 - 7' },
+      { cls: 8, energy: 'Boundless', pts: '7 - 8' },
+      { cls: 9, energy: 'Supreme', pts: '8 - 9' },
+      { cls: 10, energy: 'Ultimate', pts: '9 - 10' },
+    ];
+
+    const NEW_CHARMS = [
+      { name: 'Fortitude', pt: 'Aumenta sua resistência física em +2%.', en: 'Increases your physical resistance by +2%.' },
+      { name: 'Ember Guard', pt: 'Aumenta sua resistência a fogo em +2%.', en: 'Increases your fire resistance by +2%.' },
+      { name: 'Venom Seal', pt: 'Aumenta sua resistência a veneno em +2%.', en: 'Increases your poison resistance by +2%.' },
+      { name: 'Static Void', pt: 'Aumenta sua resistência a energia em +2%.', en: 'Increases your energy resistance by +2%.' },
+      { name: 'Icebound', pt: 'Aumenta sua resistência a gelo em +2%.', en: 'Increases your ice resistance by +2%.' },
+      { name: 'Soulkeeper', pt: 'Aumenta sua resistência a morte em +2%.', en: 'Increases your death resistance by +2%.' },
+      { name: 'Challenge', pt: 'Seus ataques têm 5% de chance de provocar (challenge) a criatura.', en: 'Your attacks have a 5% chance to challenge the creature.' },
+      { name: 'Mind Break', pt: 'Seus ataques têm 5% de chance de fazer a criatura trocar de alvo.', en: 'Your attacks have a 5% chance to make the creature switch targets.' },
+      { name: 'Ressonance', pt: 'Adiciona +2% de chance de acerto crítico mágico contra a criatura alvo.', en: 'Adds 2% critical spell chance to attacks against the target creature.' },
+      { name: 'Overcharge', pt: 'Adiciona +10% de dano crítico mágico contra a criatura alvo.', en: 'Adds 10% critical spell damage to attacks against the target creature.' },
+      { name: 'Precision', pt: 'Adiciona +3% de hit chance nos ataques contra a criatura alvo.', en: 'Adds 3% hit chance to attacks against the target creature.' },
+      { name: 'Momentum', pt: 'Adiciona +3% de momentum nos ataques contra a criatura alvo.', en: 'Adds 3% momentum to attacks against the target creature.' },
+      { name: 'Scavenge', pt: 'Aumenta em +30% sua chance de sucesso ao esfolar (skinning) uma criatura esfolável.', en: 'Increases your chance of successfully skinning a skinnable creature by +30%.' },
+      { name: 'Preservation', pt: 'Protege contra perda de equipamento na morte causada pela criatura alvo (desde que não esteja com Red Skull).', en: 'Protects against equipment loss upon death caused by the target creature, provided the character does not have a red skull.' },
+      { name: 'Loot', pt: 'Aumenta em +5% a chance de obter itens classificados como Very Rare.', en: 'Increases the chance of obtaining Very Rare items by +5%.' },
+      { name: 'Wisdom', pt: 'Aumenta em +2% a experiência ganha ao derrotar a criatura alvo.', en: 'Increases the experience gained from the target creature by +2%.' },
+      { name: 'Primal Call', pt: 'Aumenta em +100% a chance de a próxima criatura a renascer aparecer como Elite.', en: 'Increases the chance of the next respawned creature appearing as an Elite by +100%.' },
+      { name: 'Spark Draw', pt: 'Aumenta em +100% a chance de a próxima criatura Elite aparecer como Spark (Elite 1).', en: 'Increases the chance of the next respawned Elite creature appearing as a Spark (Elite 1) by +100%.' },
+      { name: 'Lightning Draw', pt: 'Aumenta em +100% a chance de a próxima criatura Elite aparecer como Lightning (Elite 2).', en: 'Increases the chance of the next respawned Elite creature appearing as a Lightning (Elite 2) by +100%.' },
+      { name: 'Infernal Draw', pt: 'Aumenta em +100% a chance de a próxima criatura Elite aparecer como Inferno (Elite 3).', en: 'Increases the chance of the next respawned Elite creature appearing as an Inferno (Elite 3) by +100%.' },
+      { name: 'Corruption Draw', pt: 'Aumenta em +100% a chance de a próxima criatura Elite aparecer como Corrupted.', en: 'Increases the chance of the next respawned Elite creature appearing as Corrupted by +100%.' },
+    ];
+
+    const filteredCharms = NEW_CHARMS.filter((c) => {
+      const q = charmSearch.trim().toLowerCase();
+      if (!q) return true;
+      return c.name.toLowerCase().includes(q) || c.pt.toLowerCase().includes(q) || c.en.toLowerCase().includes(q);
+    });
+
+    return (
+      <motion.div
+        key="bestiary-charms-content"
+        initial={{ opacity: 0, x: 20 }}
+        animate={{ opacity: 1, x: 0 }}
+        exit={{ opacity: 0, x: -20 }}
+        className="space-y-6 text-left"
+      >
+        {renderNavHeader(action)}
+
+        <div className="bg-gradient-to-br from-black/80 to-black/90 border border-medieval-gold/20 rounded-xl p-6 sm:p-8 relative overflow-hidden shadow-2xl">
+          <div className="relative z-10 space-y-8">
+            <header className="border-b border-medieval-gold/20 pb-6 mb-6">
+              <h2 className="text-3xl font-black text-medieval-gold uppercase tracking-widest drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] mb-2">
+                {language === 'pt' ? 'Bestiary (Corrupted), Bosstiary & Charms' : 'Bestiary (Corrupted), Bosstiary & Charms'}
+              </h2>
+              <p className="text-sm text-medieval-muted/80 font-mono italic">
+                {language === 'pt'
+                  ? 'Criaturas Corrupted, Charm Vessel, Bosstiary com Boss Points, Rework completo de Charms e 21 novos Charms.'
+                  : 'Corrupted creatures, Charm Vessel, Bosstiary with Boss Points, complete Charms rework, and 21 new Charms.'}
+              </p>
+            </header>
+
+            <div className="space-y-8 text-gray-300 leading-relaxed font-sans text-sm sm:text-base">
+              {/* 1. CORRUPTED & CHARM VESSEL */}
+              <div className="space-y-4">
+                <h3 className="text-xl font-bold text-medieval-gold uppercase tracking-wider">
+                  {language === 'pt' ? '1. Bestiary: Variante Corrupted & Charm Vessel' : '1. Bestiary: Corrupted Variant & Charm Vessel'}
+                </h3>
+                <p>
+                  {language === 'pt'
+                    ? 'Após completar a entrada do Bestiary de uma criatura específica, você passa a poder encontrar versões Corrupted dela durante suas hunts. Ao derrotar uma criatura Corrupted, o corpo fica imbuído de energia corrompida por um curto período.'
+                    : 'After completing a specific creature\'s Bestiary entry, you may encounter Corrupted versions of that creature during your hunts. When defeated, Corrupted creatures leave behind corpses imbued with corrupted energy for a short period.'}
+                </p>
+                <ul className="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-stone-300">
+                  <li>
+                    {language === 'pt'
+                      ? 'Use um Charm Vessel (comprado no NPC Alexander em Edron ou na NPC Lily em Rookgaard) para extrair e selar a energia antes que ela se dissipe.'
+                      : 'Use a Charm Vessel (purchased from NPC Alexander in Edron or NPC Lily in Rookgaard) to extract and seal the energy before it dissipates.'}
+                  </li>
+                  <li>
+                    {language === 'pt'
+                      ? 'Atenção em Rookgaard: The Oracle / Gatekeeper bloqueia a passagem para a Main Island se o personagem estiver carregando um Charm Vessel.'
+                      : 'Rookgaard Note: The Oracle / Gatekeeper blocks passage to Main Island if the character is carrying a Charm Vessel.'}
+                  </li>
+                  <li>
+                    {language === 'pt'
+                      ? 'Qualquer personagem pode usar um Charm Vessel selado para obter Charm Points permanentes. Dar look no Charm Vessel exibe o nível de energia selada nele.'
+                      : 'Any character can use a sealed Charm Vessel to permanently obtain Charm Points. Looking at a Charm Vessel displays its sealed energy tier.'}
+                  </li>
+                </ul>
+
+                <div className="bg-black/60 p-4 rounded-xl border border-purple-500/30 space-y-3">
+                  <h4 className="text-xs font-black uppercase tracking-widest text-purple-300">
+                    {language === 'pt' ? 'Tabela Oficial de Energia Corrompida (Charm Vessel)' : 'Official Corrupted Energy Table (Charm Vessel)'}
+                  </h4>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse text-xs font-mono">
+                      <thead>
+                        <tr className="border-b border-medieval-gold/20 text-medieval-gold uppercase text-[10px]">
+                          <th className="py-2 pr-4">{language === 'pt' ? 'Classe da Criatura' : 'Creature Class'}</th>
+                          <th className="py-2 pr-4">{language === 'pt' ? 'Nível de Energia' : 'Energy Level'}</th>
+                          <th className="py-2">{language === 'pt' ? 'Charm Points Concedidos' : 'Charm Points Granted'}</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-white/5 text-stone-300">
+                        {CORRUPTED_TIERS.map((tier) => (
+                          <tr key={tier.cls}>
+                            <td className="py-1.5 pr-4 text-stone-400">Class {tier.cls}</td>
+                            <td className="py-1.5 pr-4 font-bold text-purple-300">{tier.energy}</td>
+                            <td className="py-1.5 font-bold text-emerald-400">{tier.pts}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              {/* 2. BOSSTIARY & BOSS ROOMS */}
+              <div className="space-y-4 pt-6 border-t border-medieval-gold/20">
+                <h3 className="text-xl font-bold text-medieval-gold uppercase tracking-wider">
+                  {language === 'pt' ? '2. Bosstiary, Boss Points & Ajustes de Bosses' : '2. Bosstiary, Boss Points & Boss Changes'}
+                </h3>
+                <ul className="list-disc list-inside space-y-2 text-xs sm:text-sm text-stone-300">
+                  <li>
+                    {language === 'pt'
+                      ? 'Derrote bosses para progredir em suas entradas no Bosstiary e obter Boss Points. Completar cada estágio de progressão também concede Boss Points adicionais.'
+                      : 'Defeat bosses to progress through their Bosstiary entries and obtain Boss Points. Completing each progression stage grants additional Boss Points.'}
+                  </li>
+                  <li>
+                    {language === 'pt'
+                      ? 'Cada boss possui cooldown de 24 horas para obtenção de Boss Points, rastreado individualmente por variante (Normal, Elite, etc.) — o cooldown não impede contagem de abates nem progressão.'
+                      : 'Each boss has a 24-hour cooldown for Boss Points, tracked individually per variant (Normal, Elite, etc.) — this cooldown does not affect kill counts or Bosstiary progression.'}
+                  </li>
+                  <li>
+                    {language === 'pt'
+                      ? 'Bosses agora podem spawnar como variantes Elite, com estágios próprios no Bosstiary.'
+                      : 'Bosses can now spawn as Elite variants, with their own progression stages in the Bosstiary.'}
+                  </li>
+                  <li>
+                    {language === 'pt'
+                      ? 'Zoralurk Boss Room: limite diário removido; sacrifício alterado de Demonic Essence para Demon\'s Heart; um novo boss (Nefaris) agora spawna ao lado de Zoralurk; Zoralurk recebeu +~45% de HP/exp/loot comum-incomum e leve aumento na chance de Warlord Sword.'
+                      : 'Zoralurk Boss Room: daily limit removed; sacrifice changed from Demonic Essence to Demon\'s Heart; a new boss (Nefaris) now spawns alongside Zoralurk; Zoralurk gained +~45% HP/exp/common-uncommon loot and slightly higher Warlord Sword chance.'}
+                  </li>
+                  <li>
+                    {language === 'pt'
+                      ? 'Ajustes de Loot em Criaturas/Bosses: Demon ganhou Demonic Essence; Morgrothar perdeu Warlord Sword; Infernalist perdeu Evil Crossbow (+~35% loot comum/incomum); Khazdrak recebeu leve aumento em Great Axe e raros; Dwarf Tyrant perdeu Great Axe.'
+                      : 'Creature/Boss Loot Adjustments: Demon gained Demonic Essence; Morgrothar lost Warlord Sword; Infernalist lost Evil Crossbow (+~35% common/uncommon loot); Khazdrak gained slightly higher Great Axe/rare drop chance; Dwarf Tyrant lost Great Axe.'}
+                  </li>
+                </ul>
+              </div>
+
+              {/* 3. CHARMS REWORK */}
+              <div className="space-y-4 pt-6 border-t border-medieval-gold/20">
+                <h3 className="text-xl font-bold text-medieval-gold uppercase tracking-wider">
+                  {language === 'pt' ? '3. Charms Rework & Limites por Criatura' : '3. Charms Rework & Per-Creature Limits'}
+                </h3>
+                <ul className="list-disc list-inside space-y-2 text-xs sm:text-sm text-stone-300">
+                  <li>
+                    {language === 'pt'
+                      ? 'Charms agora podem receber upgrades usando Charm Points e Boss Points (cada nível aumenta levemente eficácia e duração da carga).'
+                      : 'Charms can now be upgraded using Charm Points and Boss Points (each level slightly increases effectiveness and charge duration).'}
+                  </li>
+                  <li>
+                    {language === 'pt'
+                      ? 'O custo de atribuir (assign) ou remover um charm de uma criatura foi removido. Agora há apenas um custo único de recarga, significativamente reduzido e NÃO mais multiplicado pelo level do personagem.'
+                      : 'Assign/remove costs have been removed. Charms now have a single significantly reduced charging cost that is NO longer multiplied by character level.'}
+                  </li>
+                  <li>
+                    {language === 'pt'
+                      ? 'Charms agora também podem ser atribuídos a Bosses.'
+                      : 'Charms can now also be assigned to Bosses.'}
+                  </li>
+                  <li>
+                    {language === 'pt'
+                      ? 'Charm Breaker foi renomeado para Charm Restore. Charm Restore e Charm Expansion Scrolls saíram da Store: agora os Temple NPCs resetam Charm Points e expandem slots por gold usando as palavras-chave "charm", "restore" ou "slot".'
+                      : 'Charm Breaker was renamed to Charm Restore. Charm Restore and Charm Expansion Scrolls were removed from the Store: Temple NPCs now reset Charm Points and expand slots for gold via keywords "charm", "restore", or "slot".'}
+                  </li>
+                </ul>
+
+                {/* 5 CATEGORIAS E LIMITES */}
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                  {[
+                    { label: 'Offensive', limit: '1' },
+                    { label: 'Defensive', limit: '1' },
+                    { label: 'Support', limit: '1' },
+                    { label: 'Attribute', limit: '2' },
+                    { label: 'Passive', limit: '4' },
+                  ].map((cat) => (
+                    <div key={cat.label} className="bg-black/60 border border-medieval-gold/25 rounded-lg p-3 text-center">
+                      <span className="text-[10px] font-mono uppercase tracking-widest text-medieval-gold block">{cat.label}</span>
+                      <span className="text-xl font-black text-white font-mono">Max {cat.limit}</span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* 21 NOVOS CHARMS */}
+                <div className="bg-black/60 p-4 rounded-xl border border-medieval-gold/20 space-y-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <h4 className="text-xs font-black uppercase tracking-widest text-medieval-gold">
+                      {language === 'pt' ? '21 Novos Charms Oficiais' : '21 New Official Charms'}
+                    </h4>
+                    <div className="relative w-full sm:w-64">
+                      <input
+                        type="text"
+                        value={charmSearch}
+                        onChange={(e) => setCharmSearch(e.target.value)}
+                        placeholder={language === 'pt' ? 'Buscar charm ou efeito...' : 'Search charm or effect...'}
+                        className="w-full bg-black/80 border border-medieval-gold/30 rounded-lg pl-8 pr-3 py-1.5 text-xs text-white placeholder-stone-500 focus:outline-none focus:border-medieval-gold"
+                      />
+                      <Search className="w-3.5 h-3.5 text-stone-500 absolute left-2.5 top-2" />
+                    </div>
+                  </div>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse text-xs">
+                      <thead>
+                        <tr className="border-b border-medieval-gold/20 text-medieval-gold uppercase text-[10px] font-mono">
+                          <th className="py-2 pr-4">Charm</th>
+                          <th className="py-2">{language === 'pt' ? 'Efeito Oficial' : 'Official Effect'}</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-white/5 text-stone-300">
+                        {filteredCharms.map((ch) => (
+                          <tr key={ch.name} className="hover:bg-white/5">
+                            <td className="py-2 pr-4 font-bold text-amber-300 whitespace-nowrap font-mono">{ch.name}</td>
+                            <td className="py-2">{language === 'pt' ? ch.pt : ch.en}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {renderNavFooter(action)}
+          </div>
+        </div>
+      </motion.div>
+    );
+  };
+
   const systems = [
     {
       id: 'relic_box',
@@ -1444,6 +1698,12 @@ export function CustomSystemsView({ language }: CustomSystemsViewProps) {
       icon: '/images/miracle/items/training_sword_7481.gif'
     },
     {
+      id: 'bestiary_charms',
+      name: language === 'pt' ? 'Bestiary, Bosstiary & Charms' : 'Bestiary, Bosstiary & Charms',
+      desc: language === 'pt' ? 'Criaturas Corrupted, Charm Vessel, Bosstiary com Boss Points e 21 novos Charms.' : 'Corrupted creatures, Charm Vessel, Bosstiary with Boss Points, and 21 new Charms.',
+      icon: '/images/miracle/features/demonicessence.gif'
+    },
+    {
       id: 'spawn_demonic',
       name: language === 'pt' ? 'Spawn & Demonic Essences' : 'Spawn & Essences',
       desc: language === 'pt' ? 'Campos roxos de respawn acelerado e vermelhos de monstros fortificados.' : 'Purple fast respawns and red empowered monster fields.',
@@ -1457,6 +1717,7 @@ export function CustomSystemsView({ language }: CustomSystemsViewProps) {
         {selectedSystem === 'relic_box' && renderRelicBox()}
         {selectedSystem === 'attribution' && renderAttributionSystem()}
         {selectedSystem === 'exaltation_forge' && renderExaltationForge()}
+        {selectedSystem === 'bestiary_charms' && renderBestiaryCharms()}
         {selectedSystem === 'spawn_demonic' && renderSpawnDemonic()}
         {selectedSystem === 'shop_idle' && renderPlayerShop()}
         {selectedSystem === 'houses_lands' && renderHousesLands()}
