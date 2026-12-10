@@ -1,136 +1,182 @@
 # Miracle 7.4 — Base de Conhecimento Oficial do Jogo (Game Lore & Mechanics)
 
 > **AVISO OBRIGATÓRIO PARA AGENTES DE IA E DESENVOLVEDORES:**
-> Este documento contém os fatos, mecânicas e regras confirmadas do servidor **Miracle 7.4**.
+> Este documento contém os fatos, mecânicas e regras confirmadas do servidor **Miracle 7.4** (atualizado em **10/12/2026** com o *Major Update - Part 1* e os *Hotfixes de 09/12 e 10/12*).
 > **NUNCA invente ou presuma regras baseadas no Tibia Global ou outros OTServers.** O que não estiver explicitamente neste documento ou confirmado em arquivos do jogo deve ser questionado ao usuário antes de ser publicado.
 
 ---
 
-## 1. 📦 Relic Box (Caixa de Relíquias)
-* **Capacidade Máxima:** **6 slots exclusivos** para equipar relíquias (relic-1 até relic-6).
-* **Regra de Unicidade:** O jogador só pode equipar **uma relíquia de cada tipo** por vez (proibido equipar relíquias idênticas para duplicar bônus).
-* **Estrutura de Desbloqueio dos Slots:**
-  - **1º e 2º Slots:** Desbloqueados através de missão com o sábio cego **Melchior em Ankrahmun**. O jogador deve falar `"hi"` e em seguida `"notes"` para receber as pistas e iniciar a quest.
-  - **3º Slot:** Requer completar a Missão 1 da Relic Quest.
-  - **4º Slot:** Requer completar a Missão 2 da Relic Quest.
-  - **5º Slot:** Custa **30.000 gold (30k)** *(preço oficial reduzido de 40.000)*.
-  - **6º Slot:** Custa **60.000 gold (60k)** *(preço oficial reduzido de 115.000)*.
-  - Custo total para comprar os slots 5 e 6: **90.000 gold**.
+## 1. Relic Box (Caixa de Relíquias — Rework 10/12/2026)
+* **Capacidade Máxima:** **8 slots exclusivos** (`relic-1` até `relic-8`), funcionando como um container tradicional no client. Dar *look* na Relic Box mostra a quantidade de slots desbloqueados e despertados (*unlocked* e *awakened*).
+* **Regra de Unicidade:** O jogador só pode equipar **uma relíquia de cada tipo** por vez (proibido duplicar bônus).
+* **Interação (Patch 09/12):** Relíquias podem ser equipadas e desequipadas usando **"use"** diretamente na relíquia se ela estiver no inventário ou backpack.
+* **Estados dos Slots:**
+  - **Locked (Bloqueado):** Ainda não desbloqueado permanentemente; não pode ser despertado.
+  - **Disabled (Desativado):** Desbloqueado permanentemente via quest, mas aguardando ser despertado.
+  - **Awakened (Despertado):** Ativo para uso por tempo limitado. Cada slot tem seu **próprio timer independente**, consumido **apenas enquanto há uma relíquia equipada naquele slot e o personagem está fora de Protection Zone (PZ)**. Dar *look* no slot mostra o tempo restante.
+* **Desbloqueio Permanente dos 8 Slots (Quests):**
+  1. *The Notes of Melchior* (Ankrahmun — falar `hi` e `notes` ao sábio cego Melchior)
+  2. *The Djinn War Quest*
+  3. *The Queen of the Banshee Quest*
+  4. *The Annihilator Quest*
+  5. *The Ancient Tombs Quest*
+  6. *The Khazdrakaar Quest*
+  7. e 8. *Duas quests futuras/adicionais desbloqueiam os dois últimos slots.*
+* **Despertar e Renovar Slots (Djinn's Lamp):**
+  - **Djinn's Lamp:** Item com **10 cargas**, comprado por **100 gold** nos NPCs **Gabel** e **Malor** após completar *The Djinn War Quest* (jogadores com acesso podem comprar para outros).
+  - **Uso:** Cada carga desperta um slot *Disabled* (ou renova um *Awakened*) por **1 hora** ao custo fixo de **300 gold** por uso, independente de quantos slots estejam abertos.
+  - **Acúmulo (Patch 09/12):** O tempo de cada slot pode ser acumulado até o máximo de **10 horas**.
+* **Multiplicadores de Consumo & Relíquias Atualizadas (10/12/2026):**
+  - **Sage Gem:** +3 melee skill (antes +2), 60 min de duração (antes 30 min).
+  - **Marksman Gem:** +3 distance skill (antes +2), 60 min de duração (antes 30 min).
+  - **Guardian Gem:** +3 shielding skill (antes +2), 60 min de duração (antes 30 min).
+  - **Spiritualist Gem:** 60 min de duração (antes 30 min).
+  - **Ancestral Spirit Ring:** +3 Magic Level (antes +1), regeneração de mana `1/18s` (antes `1/36s`).
+  - **Bless Tome:** Voltou a funcionar como relíquia. Multiplicador **0.5x** de consumo de energia de slot (consome 50% menos, dobrando a duração do slot). Preço reduzido de `25.000` para **10.000 gold**.
+  - **Radiance Lamp:** Multiplicador **0.25x** de consumo de energia de slot (consome 75% menos, quadruplicando a duração do slot).
+  - **Golden Cheese:** Efeito reformulado — reduz o tempo de respawn das criaturas derrotadas em **5 segundos**.
+  - **Nightmare Horn:** Aplica-se exclusivamente a loot classificado como **Rare** e **Very Rare**.
 
 ---
 
-## 2. ⚔️ Armas de Treino (Training Weapons)
-* **NÃO EXISTE DUMMY AUTOMATIZADO:** No Miracle 7.4 **NÃO existem bonecos de treino (dummies) com ataque contínuo automático** como no Tibia Global.
-* **Mecânica Real:** As armas de treino são armas especiais equipadas na mão do personagem e utilizadas no **combate normal de treino contra criaturas** (ex: summons como Monks ou monstros com boa defesa).
-* **Propriedade Principal:** Funcionam através de **Redução de Intervalo de Ataque (Reduced Attack Interval)** e possuem cargas finitas:
-  - **Regular:** Intervalo base (0%)
-  - **Spark:** Redução de intervalo de -10%
-  - **Lightning:** Redução de intervalo de -15%
-  - **Inferno:** Redução de intervalo de -20%
-  - **Shadow:** Redução de intervalo de -20%
-* **Cargas:** Variações finitas de cargas (de 3.600 até 43.200 cargas). A cada golpe desferido contra uma criatura, gasta-se 1 carga.
-* **Onde Conseguir:** Vendidas pelo NPC Sam em Thais (versões base). **NÃO são compradas na Store in-game.**
+## 2. Armas de Treino (Training Weapons — Atualizado 10/12/2026)
+* **NÃO EXISTE DUMMY AUTOMATIZADO:** No Miracle 7.4 **NÃO existem bonecos de treino (dummies) com ataque contínuo automático**.
+* **Mecânica Real:** Armas equipadas na mão e usadas em combate normal de treino contra criaturas.
+* **Unificação de Wands/Rods:** *Training Wands* e *Training Rods* foram unificadas — permanecem apenas **Training Wands** no jogo.
+  - **Training Wand (Regular):** `5` de ataque, realiza ataques melee; treino de Magic Level segue a mecânica tradicional baseada em *blood hits* (concedendo `1` mana gasta por blood hit).
+  - **Enchanted Training Wands (Spark, Lightning, Inferno):** `20` de ataque, ataques melee, concedem `1` mana gasta e restauram `1` ponto de mana por *blood hit*.
+  - A fórmula de dano das Training Wands usa **Magic Level** em vez de combat skills.
+* **Redução de Intervalo de Ataque:**
+  - **Regular:** 0% | **Spark:** -10% | **Lightning:** -15% | **Inferno:** -20% | **Shadow:** -20%
+* **Cargas Shadow Atualizadas (10/12/2026):**
+  - **Shadow Training Sword / Axe / Club / Spear:** **14.400 cargas** *(reduzido de 21.600)*
+  - **Shadow Training Shield:** **28.800 cargas** *(reduzido de 43.200)*
+  - **Shadow Training Wand:** **10.800 cargas** *(reduzido de 14.400)*
+* **Onde Conseguir:** Versões base vendidas pelo NPC Sam em Thais (**NÃO** vendidas na Store).
 
 ---
 
-## 3. 🛏️ Bed Maker & Regeneração em Cama
-* **Requisitos:**
-  - Personagem deve possuir **Premium Account**.
-  - Limite máximo de **2 personagens dormindo simultaneamente por conta**.
-* **Mecânica de Mana & Tempo:**
-  - Regenera no máximo **200 de mana** no total por ciclo de sono.
-  - Taxa de regeneração: **1 MP por minuto**.
-  - Tempo necessário para regenerar os 200 de mana: **200 minutos = 3 horas e 20 minutos**.
-* **Alimentação (Food Multiplier 5x):**
-  - A cama aplica um multiplicador de **5x** sobre a duração do food.
-  - Para cobrir os 200 minutos de sono, o personagem precisa estar alimentado até o limite máximo do client: **39 minutos e 59 segundos** de food ($39\text{m}59\text{s} \times 5 \approx 200\text{ min}$).
-* **Ciclo Ideal do Jogador:**
-  1. Logar no personagem a cada **3 horas e 20 minutos**.
-  2. Gastar a mana fazendo as runas desejadas (ex: UH, GFB, HMM, Explosion).
-  3. Comer até atingir **39m59s** de food.
-  4. Deitar na cama novamente e deslogar.
+## 3. Bed Maker & Regeneração em Cama
+* **Requisitos:** Premium Account obrigatória; máximo de **2 personagens dormindo simultaneamente por conta**.
+* **Mana & Tempo:** Máximo **200 de mana** por ciclo (`1 MP/min` = `200 min` = **3h20m**).
+* **Alimentação (Multiplicador 5x):** Comer até **39m59s** de food ($39\text{m}59\text{s} \times 5 \approx 200\text{ min}$).
+* **Ciclo Ideal:** Logar a cada **3h20m**, gastar mana fazendo runas, comer até **39m59s**, dormir e deslogar.
 
 ---
 
-## 4. 🏪 Player Shop (Mercado Offline / Idle Shop)
-* **Item de Licença:** Requer o item **Private Store Document**, adquirido na Store in-game por **10 Miracle Points**.
-* **Duração da Loja:** Cada documento garante **48 horas contínuas** de funcionamento da loja enquanto o jogador está deslogado (modo *Idle Shop*).
-* **Localização Permitida (REGRA CRÍTICA):**
-  - OBRIGATÓRIO estar dentro de **Protection Zone (PZ)** real (onde aparece o ícone de casinha/PZ no client).
-  - **PRAÇAS COMUNS NÃO SÃO PZ:** Nunca generalize praças de cidades como PZ. Se não for Protection Zone oficial do client, a loja não abre.
-  - Todos os **8 SQMs ao redor do personagem devem estar totalmente vazios** (sem outros players, móveis ou itens no chão).
-* **Taxa de Transação (Fee):** O servidor retém **5% do valor** de cada item vendido.
-* **Multi-clienting:** Enquanto o personagem estiver em *Idle Shop*, o jogador **NÃO pode logar outro personagem da MESMA conta**.
-* **Server Save Diário:** O Server Save diário reseta todas as lojas ativas por manutenção. Após o Server Save, basta logar no char e clicar novamente com botão direito no boneco -> *"Open Shop"*.
+## 4. Player Shop (Mercado Offline / Idle Shop — Atualizado 10/12/2026)
+* **Licença:** Requer **Private Store Document** (Store in-game por **10 Miracle Points**), duração de **48 horas contínuas**.
+* **Localização Obrigatória:** OBRIGATÓRIO estar dentro de **Protection Zone (PZ)** real (**praças comuns NÃO são PZ**). Todos os **8 SQMs ao redor** devem estar vazios.
+* **Taxa de Transação (Fee):** O servidor retém **5% do valor** de cada item vendido. **O antigo teto de 500 gold de taxa foi REMOVIDO em 10/12/2026.**
+* **Multi-clienting:** Proibido logar outro personagem da mesma conta enquanto um estiver em *Idle Shop*.
+* **Server Save:** Reseta lojas ativas; basta relogar e abrir novamente (*Open Shop*).
+* **Restrição (10/12/2026):** *Furniture Kits* com duração ou integridade inferior à original não podem ser listados para venda.
 
 ---
 
-## 5. ✨ Atributos, Encantamento & Mystic Runes
-* **Fontes de Atributos:** Monstros podem dropar itens com atributos místicos aleatórios, ou o jogador pode encantar seus próprios equipamentos.
-* **Processo de Encantamento:**
-  - Obter uma **Mystic Rune** (drop de criaturas, baús ou Player Shop).
-  - Adicionar **Arcane Orbs** (vendidos pelo NPC Alexander em Edron). O *Grand Arcane Orb* aumenta a chance em +50%.
-  - Dar *Use* na runa/orbe e clicar sobre o equipamento elegível.
-* **Regra de Morte (20% Perda de Atributo):**
-  - Ao morrer, existe **20% de chance** de que um atributo encantado quebre e seja perdido para sempre.
-  - **Proteção Total:** Para anular essa perda, o jogador deve comprar a **6ª bênção** chamada *"The Arcane Guardian"* com o NPC Humphrey em Carlin ou com Eremo.
+## 5. Atributos, Selos, Encantamento & Arcane Guardian (Atualizado 10/12/2026)
+* **Encantamento Equipado:** Equipamentos agora podem ser encantados **diretamente enquanto equipados no inventário**.
+* **Equipamentos Selados (Red Frame):**
+  - Equipamentos com atributos dropados por monstros agora vêm em **estado selado** (identificado por uma borda vermelha).
+  - É necessária uma **Unbound Rune** (5 cargas, vendida no NPC **Alexander** em Edron e na NPC **Lily** em Rookgaard) para quebrar o selo e revelar os atributos.
+  - **Custo de cargas:** Proporcional à classificação do equipamento (Classe 1 = 1 carga, Classe 2 = 2 cargas, ..., Classe 5 = 5 cargas).
+  - Quebrar o selo garante **pelo menos 1 atributo**, podendo revelar mais atributos até o limite da classe.
+  - Itens selados não podem receber Mystic Runes. Usar uma **Fiery Stone** em um item selado **apenas quebra o selo** *(Patch 10/12: não gera mais Pulverized Ores)*.
+* **Fórmula & Arcane Orbs:**
+  - Preço do **Arcane Orb** (NPC Alexander): **1.500 gold** *(aumentado de 1.000 gold)*.
+  - A fórmula de encantamento foi reformulada: o encantamento agora tem sucesso sempre que ao menos um atributo tiver um nível elegível na rolagem *(coeficientes exatos pendentes de publicação oficial da wiki)*.
+* **Arcane Guardian Bless (6ª Bênção — Proteção contra 20% de perda de atributo na morte):**
+  - Comprada com NPC Humphrey (Carlin) ou Eremo.
+  - **Novo Custo (10/12/2026):** Calculado por $\text{level}^2$, com teto máximo de $200 \times \text{level}$ (`min(level², 200 * level)`).
+  - **Consumo de Duração:** Consumida **apenas fora de PZ e enquanto houver pelo menos 1 equipamento com atributos equipado**.
+  - **Refund System:** Em reembolsos, blessings ativas viram **Redemption Seal** e a duração de Arcane Guardian reembolsada é somada ao tempo restante atual.
 
 ---
 
-## 6. 🛡️ Mitigação & Proteções
-* **Mitigação não é flat:** Mitigação é um atributo composto por **Chance de Ativação (%)** e **Valor de Redução (%)** (ex: chance 7%, redução 30%).
-* Ela **NÃO** entra em 100% dos hits sofridos. Entra com a probabilidade $P = \text{Chance}\%$.
-* O impacto matemático médio esperado é dado por: $E[\text{Mit}] = \text{Chance} \times \text{Redução}$.
+## 6. Mitigação & Proteções
+* **Mitigação não é flat:** Composta por **Chance de Ativação (%)** e **Valor de Redução (%)**.
+* Entra com probabilidade $P = \text{Chance}\%$, impacto médio esperado $E[\text{Mit}] = \text{Chance} \times \text{Redução}$.
 
 ---
 
-## 7. 🔨 Exaltation Forge
-* **Classificação de Itens:** O limite máximo de classificação de equipamentos é estritamente **Classe 5** (Classe 1 até Classe 5). Nunca referenciar "Classe 6" ou "Classe 4+".
+## 7. Exaltation Forge (Rework 10/12/2026)
+* **Classificação de Itens:** Estritamente **Classe 1 até Classe 5** (máximo Classe 5).
+* **Fusion — Novas Chances de Downgrade por Classe:**
+  - Classe 2: `50% -> 40%` | Classe 3: `50% -> 30%` | Classe 4: `50% -> 20%` | Classe 5: `50% -> 10%`.
+* **Transcendence:**
+  - Duração aumentada de `30 minutos` para **20 horas** (consumida apenas com item equipado fora de PZ).
+  - **Novos Custos:**
+    - Tier 1: `1x small mineral` *(antes 3)*
+    - Tier 2: `2x small minerals, 1x exalted core` *(antes 5 / 2)*
+    - Tier 3: `3x small minerals, 1x exalted core` *(antes 7 / 3)*
+    - Tier 4: `4x small minerals, 1x exalted core` *(antes 9 / 4)*
+    - Tier 5: `5x small minerals, 1x exalted core` *(antes 12 / 5)*
+    - Tier 6: `6x small minerals, 1x exalted core` *(antes 18 / 6)*
+    - Tier 7: `7x small minerals, 1x exalted core` *(antes 25 / 7)*
+* **Convergence (Transferência de Tier):**
+  - **Classe 4:** T2→1 `250k` *(antes 1kk)*; T3→2 `500k + 1 core` *(antes 2kk + 2)*; T4→3 `750k + 1 core` *(antes 3kk + 3)*.
+  - **Classe 5:** T2→1 `500k + 1 core` *(antes 2kk + 2)*; T3→2 `1kk + 1 core` *(antes 4kk + 3)*; T4→3 `2kk + 1 core` *(antes 6kk + 4)*; T5→4 `4kk + 1 core` *(antes 8kk + 5)*; T6→5 `8kk + 1 core` *(antes 15kk + 10)*; T7→6 `16kk + 1 core` *(antes 30kk + 20)*.
+  - Para fazer Convergence, usar o **Convergence Crystal** diretamente no **Exaltation Chest** (em vez de colocá-lo dentro).
+* **Mudanças Gerais:**
+  - **Exaltation Chest** removida da Store e vendida pelo NPC **A Sweaty Cyclops**.
+  - Processo de forja voltou ao formato original: usar **Crystal Reagent** no **Exaltation Chest** com os itens/materiais dentro.
+  - **Crystal Reagents** e Gems (Red, Blue, Violet, Green, Yellow, Black, Rainbow) adicionados a NPCs de joias.
+  - **Dust Converter:** `1.000 -> 500 gold` (também vendido na NPC Lily em Rookgaard).
+  - **Slivers para Exalted Core:** `10 -> 5 slivers`, agora também conversível via **Dust Converter**.
+  - **Shiny Stones** usadas direto em Crystal Reagents → **Convergence Crystal** (sem crafting).
+  - **Prismatic Stones** usadas direto em Rare Crystals → **Prismatic Crystal** (sem crafting).
 
 ---
 
-## 8. 📜 Profissões & Mestres (Diálogo Padronizado & Addons)
-* **Diálogo Universal de Iniciação:** O diálogo padrão para se tornar membro oficial em qualquer profissão segue estritamente a sequência:
-  1. `hi`
-  2. `profession`
-  3. `yes`
-  *(Taxa de 20.000 gold + skill mínimo requerido na atividade).*
-* **NPC Hoggle (Mestre Pescador):**
-  - **Localização:** Sul de Thais (`x: 32537, y: 32143, z: 6`).
-  - **Addon 1 (Fishing Rod):** 1x Iron Hammer, 200x Scarab Pincers, 200x Bone Tails + taxa de 25.000 gold (25k).
-  - **Addon 2 (Basket):** 1x Basket, 300x Cobra Tongues + taxa de 25.000 gold (25k).
-  - Diálogo de Addon: falar `addon`, selecionar `fishing rod` ou `basket`, e confirmar com `yes`.
-  - **REGRA CRÍTICA DE ORIGEM DOS MATERIAIS DE CRIATURAS:** Produtos de criaturas como *Scarab Pincers*, *Bone Tails* e *Cobra Tongues* **NÃO SÃO DROPS** normais de monstros. Eles são extraídos exclusivamente através da profissão de **Skinning (Esfolamento)**, escalpelando os corpos das criaturas mortas com facas de skinning, ou comprados de outros jogadores. NUNCA classificar esses itens como loot drop!
+## 8. Bestiary (Corrupted), Bosstiary & Charms (Rework 10/12/2026)
+* **Criaturas Corrupted & Charm Vessel:**
+  - Após completar o Bestiary de uma criatura, versões **Corrupted** dela podem aparecer nas hunts.
+  - Ao morrerem, deixam cadáveres imbuídos de energia corrompida por curto período. Use o **Charm Vessel** (NPC **Alexander** ou **Lily** em Rookgaard; Oracle/Gatekeeper bloqueia passagem de Rook para Main carregando Charm Vessel) para selar essa energia.
+  - Qualquer personagem pode usar o Charm Vessel selado para ganhar **Charm Points** permanentes conforme a classe da criatura:
+    - Class 0 (Tiny): `0-1` | Class 1 (Faint): `1` | Class 2 (Minor): `1-2` | Class 3 (Moderate): `2-3` | Class 4 (Strong): `3-4` | Class 5 (Powerful): `4-5` | Class 6 (Immense): `5-6` | Class 7 (Overwhelming): `6-7` | Class 8 (Boundless): `7-8` | Class 9 (Supreme): `8-9` | Class 10 (Ultimate): `9-10`.
+* **Bosstiary:**
+  - Derrotar bosses progride no Bosstiary e gera **Boss Points** (cooldown de **24h** por variante — Normal, Elite, etc. — sem afetar kill count nem estágios de progressão, que também concedem Boss Points extras).
+  - Bosses podem spawnar como variantes **Elite**, com estágios próprios no Bosstiary.
+* **Charms Rework:**
+  - Upgrades usando **Charm Points** e **Boss Points**; sem custo de assign/remove; custo único de recarga (sem multiplicar pelo level); atribuíveis a **bosses**.
+  - **5 Categorias e Limites por Criatura:** até **1 Offensive**, **1 Defensive**, **1 Support**, **2 Attribute** e **4 Passive**.
+  - **Charm Breaker** renomeado para **Charm Restore**. *Charm Restore* e *Charm Expansion Scrolls* saíram da Store → agora disponíveis nos **Temple NPCs** por gold via palavras-chave `'charm'`, `'restore'` ou `'slot'`.
+  - **21 Novos Charms:** Fortitude (+2% phys), Ember Guard (+2% fire), Venom Seal (+2% poison), Static Void (+2% energy), Icebound (+2% ice), Soulkeeper (+2% death), Challenge (5% challenge), Mind Break (5% switch target), Ressonance (+2% crit spell chance), Overcharge (+10% crit spell dmg), Precision (+3% hit chance), Momentum (+3% momentum), Scavenge (+30% skinning), Preservation (protege perda de eq na morte pela criatura sem red skull), Loot (+5% Very Rare), Wisdom (+2% exp), Primal Call (+100% Elite), Spark Draw (+100% Elite 1), Lightning Draw (+100% Elite 2), Infernal Draw (+100% Elite 3), Corruption Draw (+100% Corrupted).
 
 ---
 
-## 9. ⚒️ Forja, Fundição & Desmonte (Blacksmith Update 03/08/2026 & 13/04/2026)
-* **Localização do Iron Hammer Quest:** Kazordoon Minotaur Mountain (`x: 32434, y: 31938, z: 8`).
-* **Sistema de Fundição (Smelting em Coal Basins):**
-  - Minérios brutos são fundidos em barras utilizando bacias de carvão acesas (*coal basins*).
-  - Todo o stack de minérios é convertido automaticamente em lotes de 5 minérios.
-  - A fundição concede avanço de skill de forja e tem chance de êxito calculada pela skill:
-    - **Copper Bar:** 5x Copper Ores (multiplicador 3.0)
-    - **Iron Bar:** 5x Iron Ores (multiplicador 2.5)
-    - **Gold Bar:** 5x Gold Ores (multiplicador 2.0)
-    - **Mythan Bar:** 5x Mythan Ores (multiplicador 1.5)
-    - **Mystic Bar:** 5x Mystic Ores (multiplicador 1.0)
-* **Novas Receitas de Crafting (03/08/2026):**
-  - **Armored War Bow:** 1x War Bow (consumido), 300 Steels, 200 Draconian Steels, 100 Hell Steels (mult 0.08, min chance 0%).
-  - **10x Onyx Arrows:** 10 Arrows, 1 Onyx Fragment (mult 2.0).
-  - **Golden Pick:** 1x Enhanced Pick (consumido), 40 Steels, 10 Draconian Steels, 3 Hell Steels, 3 Gold Bars.
-  - **Machados de Corte:** Refined Axe (mult 2.0, 5 steels), Superior Axe (mult 1.5, 10 steels, 1 drac), Masterwork Axe (mult 1.0, 20 steels, 5 drac), Grandmaster Axe (mult 0.8, 40 steels, 10 drac, 3 gold bars).
-  - **Pedras & Brasões:** Earth Stone (5 natural soil), Frozen Stone (5 frozen ore), Fiery Stone (mult 1.0), Onyx (10 onyx fragments, mult 0.5), Brasões de Cobre, Ferro, Ouro, Mythan e Mystic (5 barras cada, mult 1.0).
-* **Desmonte de Equipamentos (Breaking 13/04/2026):**
-  - Scythe (1 steel, 100%), Dark Shield (5 steels), Soldier Helmet (1 steel), Studded Helmet (16%), Legion Helmet (66%), Scale Armor (6 steels), Chain Legs (2 steels), Wooden Shield (41% de 1 steel), Copper Shield (83% de 1 steel), Knife/Combat Knife (8.3%), Dagger (16%), Machete (50%), Hand Axe (33%), Axe (58%).
+## 9. Profissões & Mestres (Atualizado 10/12/2026)
+* **Diálogo Universal:** `hi` → `profession` → `yes` (taxa 20k + skill mínimo).
+* **NPC Hoggle (Mestre Pescador):** Sul de Thais (`x: 32537, y: 32143, z: 6`). Addon 1: 1 Iron Hammer, 200 Scarab Pincers, 200 Bone Tails + 25k. Addon 2: 1 Basket, 300 Cobra Tongues + 25k. *(Produtos de criatura são obtidos exclusivamente via **Skinning**, NUNCA drop normal).*
+* **Alchemy (Rework 10/12/2026):**
+  - **Gold Converter:** Sucesso **100%** *(antes 10%)*, preço **200 gold** *(antes 500; também em Rookgaard)*, peso **5 oz** *(antes 10 oz)*, **20 cargas**, cooldown de **60s** entre skill tries.
+  - **Enchantment Crystals (`Spark`, `Lightning`, `Inferno` + `Shadow Crystal`):**
+    - Podem transformar criaturas e bosses em variantes Elite (Shadow Crystal encanta Shadow Training Weapons e invoca criaturas Corrupted).
+    - Chance padronizada em **30%** para training weapons (**3%** para Training Spears), **não influenciada por Alchemy Skill**. Em caso de falha, só a arma quebra (cristal preservado). Training Spears permitem múltiplas tentativas com 1 cristal na stack.
+    - Summons/criaturas: **100%** de chance, duração de **1 hora**.
+  - **Pure Energies & Mystic Bag:**
+    - `Pure Energy`, `Intense Pure Energy` e `Concentrated Pure Energy` (NPC Alexander) aumentam o dano de runas (bônus base + multiplicador de Alchemy Skill aplicado após a fórmula original), equipadas no arrow slot ou dentro de uma **Mystic Bag** no arrow slot (consumidas ao usar a runa).
+    - **Mystic Bag:** Dropada selada → requer **3 cargas de Unbound Rune** → entrega 1 Mystic Rune aleatória e vira container de **8 slots** com integridade para guardar Pure Energies (ao chegar a 0%, quebra e move conteúdo para a main backpack).
+  - **Rune Crucible (drop de Elite):** Dobra cargas de runas com **100% de chance**, exigindo Alchemy Skill mínima e Pure Energies (28 runas oficiais, incluindo *Frost Magic Missile* Skill 40 / 15 PE até *Paralyze* Skill 60 / 100 PE).
+* **Crafting (Atualizado 10/12/2026):**
+  - **Onyx não pode mais ser craftada.** *Onyx Fragments* servem exclusivamente para craftar **10x Onyx Arrows**.
+  - **Onyx** continua sendo ingrediente das 6 **Mystic Runes**, porém agora é **consumida tanto em sucesso quanto em falha**.
+  - **Convergence Crystal** e **Prismatic Crystal** não exigem mais crafting (uso direto de Shiny/Prismatic Stones nos cristais).
+  - **Smelting em Coal Basins:** Copper (mult 3.0), Iron (2.5), Gold (2.0), Mythan (1.5), Mystic (1.0) — lotes de 5 minérios.
+  - **Desmonte (Breaking 13/04/2026):** Mantido conforme tabela oficial.
+* **Mineração & Picaretas (Rebalanceamento 10/12/2026):**
+  - **Tools Kit:** Proibido para mineração.
+  - **Break Rates Invertidas:**
+    - **Pick:** Tier 1 | Break Rate **1.8%** *(antes 0.2%)*
+    - **Modified Pick:** Tier 1-2 | Break Rate **1.4%** *(antes 0.6%)*
+    - **Advanced Pick:** Tier 1-3 | Break Rate **1.0%** *(mantida)*
+    - **Enhanced Pick:** Tier 1-4 | Break Rate **0.6%** *(antes 1.4%)*
+    - **Golden Pick:** Tier 1-4 | Break Rate **0.2%** *(antes 1.8%)*
 
 ---
 
-## 10. ⛏️ Mineração & Picaretas (Balanceamento 03/08/2026)
-* **Proibição Absoluta do Tools Kit:** O item *Tools Kit* foi desabilitado e **NÃO** pode mais ser utilizado para minerar rochas.
-* **Tiers de Rochas & Picaretas:**
-  - **Pick (Básica):** Minera pedras de **Tier 1**. Agora dropa fragmentos em lava holes, ice holes e mossy stones. Chance de quebra: **0.2%** (anteriormente 0%).
-  - **Modified Pick:** Minera pedras de **Tier 1 e 2**. Chance de quebra: **0.6%** (anteriormente 0.5%). Bônus em Tier 1: **+2.5% chance de quebra no alvo, +50% de drop**.
-  - **Advanced Pick:** Minera pedras de **Tier 1 a 3**. Chance de quebra: **1.0%**. Bônus: Tier 1 (+5% quebra, +100% drop) e Tier 2 (+2.5% quebra, +50% drop).
-  - **Enhanced Pick:** Minera pedras de **Tier 1 a 4**. Chance de quebra: **1.4%** (reduzida de 1.5%). Bônus: Tier 1 (+7.5% qb, +150% dp), Tier 2 (+5% qb, +100% dp), Tier 3 (+2.5% qb, +50% dp).
-  - **Golden Pick:** Minera pedras de **Tier 1 a 4**. Chance de quebra: **1.8%**. Bônus: Tier 1 (+10% qb, +200% dp), Tier 2 (+7.5% qb, +150% dp), Tier 3 (+5% qb, +100% dp), Tier 4 (+2.5% qb, +50% dp).
+## 10. Bosses, Monstros & Regras Gerais (10/12/2026)
+* **Zoralurk Boss Room:** Removido limite diário; sacrifício alterado de Demonic Essence para **Demon's Heart**; novo boss **Nefaris** spawna junto; Zoralurk recebeu +~45% HP/exp/loot comum-incomum e leve aumento na chance de *Warlord Sword*.
+* **Ajustes de Loot:** `Demon` ganhou *Demonic Essence*; `Morgrothar` perdeu *Warlord Sword*; `Infernalist` perdeu *Evil Crossbow* (+~35% loot comum/incomum); `Khazdrak` leve aumento em *Great Axe* e raros; `Dwarf Tyrant` perdeu *Great Axe*.
+* **Monster AI:** As mudanças de Monster AI do Major Update Part 1 foram **REVERTIDAS** em 09/12/2026.
+* **Outros:** Repair Kits em tool NPCs substituem Hammer no reparo de depots; NPC Ayla compra Empty Vials; Counters saíram da Store para furniture NPCs; aluguel de lands em Rookgaard reduzido em 90% (10% do original por SQM).
