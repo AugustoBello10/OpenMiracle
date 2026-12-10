@@ -98,8 +98,8 @@ export function CustomSystemsView({ language }: CustomSystemsViewProps) {
           <div className="space-y-6 text-gray-300 leading-relaxed font-sans text-sm sm:text-base">
             <p>
               {language === 'pt'
-                ? 'No Miracle 7.4, todo personagem possui uma caixa mágica chamada Relic Box dentro do seu inventário. Ela funciona como uma extensão do seu equipamento, contendo até 6 slots exclusivos para relíquias que você encontra em baús secretos, missões ou caçando criaturas pelo mapa.'
-                : 'In Miracle 7.4, every character carries a magical Relic Box inside their inventory. It acts as an equipment extension with up to 6 exclusive slots for relics discovered in secret chests, quests, or hunting.'}
+                ? 'No Miracle 7.4, a Relic Box funciona como um container tradicional no inventário do personagem, comportando agora até 8 slots exclusivos para relíquias. Dar look na Relic Box exibe quantos slots estão desbloqueados (unlocked) e despertados (awakened), e dar look em um slot exibe o tempo restante de ativação.'
+                : 'In Miracle 7.4, the Relic Box behaves like a traditional container inside your inventory, now supporting up to 8 exclusive relic slots. Looking at the Relic Box shows how many slots are unlocked and awakened, and looking at an individual slot displays its remaining activation time.'}
             </p>
 
             <div className="bg-black/60 p-4 rounded-xl border border-medieval-gold/20 flex flex-col sm:flex-row items-center gap-6">
@@ -112,50 +112,123 @@ export function CustomSystemsView({ language }: CustomSystemsViewProps) {
               />
               <div className="space-y-2 text-xs sm:text-sm text-stone-300">
                 <p className="font-bold text-medieval-gold uppercase tracking-wider">
-                  {language === 'pt' ? 'Como Equipar e Regra Única' : 'Equipping Rules'}
+                  {language === 'pt' ? 'Equipar, Timers Independentes & Regra de Unicidade' : 'Equipping, Independent Timers & Uniqueness Rule'}
                 </p>
                 <p>
                   {language === 'pt'
-                    ? 'Para equipar uma relíquia, basta arrastá-la da sua mochila para um dos slots desbloqueados da Relic Box. Importante: você só pode equipar uma relíquia de cada tipo por vez (não é permitido equipar duas relíquias idênticas para duplicar o mesmo bônus).'
-                    : 'To equip a relic, drag it from your backpack into one of the unlocked Relic Box slots. You can only equip one relic of each type at any given time (duplicate relics of the exact same type are prohibited).'}
+                    ? 'Você pode equipar e desequipar relíquias usando "use" diretamente na relíquia (desde que esteja no inventário ou backpack) ou arrastando-a para um slot despertado. Cada slot possui timer independente, consumido apenas enquanto uma relíquia está equipada naquele slot e o personagem está fora de Protection Zone (PZ). Só é permitido equipar uma relíquia de cada tipo por vez.'
+                    : 'You can equip/unequip relics directly by using "use" on the relic (while in your inventory or backpack) or dragging it into an awakened slot. Each slot has an independent timer, consumed only while a relic is equipped in that slot and the character is outside a Protection Zone (PZ). Only one relic of each type may be equipped at a time.'}
+                </p>
+              </div>
+            </div>
+
+            {/* 3 Estados dos Slots */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="bg-black/50 border border-zinc-700/60 rounded-xl p-4 space-y-1.5">
+                <span className="text-xs font-black uppercase tracking-wider text-zinc-400 block">
+                  {language === 'pt' ? '1. Locked (Bloqueado)' : '1. Locked'}
+                </span>
+                <p className="text-xs text-stone-400">
+                  {language === 'pt'
+                    ? 'Slot ainda não desbloqueado permanentemente. Não pode ser despertado até concluir a quest correspondente.'
+                    : 'Slot has not yet been permanently unlocked and cannot be awakened until completing the corresponding quest.'}
+                </p>
+              </div>
+              <div className="bg-black/50 border border-amber-500/30 rounded-xl p-4 space-y-1.5">
+                <span className="text-xs font-black uppercase tracking-wider text-amber-300 block">
+                  {language === 'pt' ? '2. Disabled (Desativado)' : '2. Disabled'}
+                </span>
+                <p className="text-xs text-stone-300">
+                  {language === 'pt'
+                    ? 'Desbloqueado permanentemente pela quest, mas ainda sem energia ativa. Use uma Djinn\'s Lamp para despertá-lo.'
+                    : 'Permanently unlocked via quest, but not yet awakened. Use a Djinn\'s Lamp to awaken it.'}
+                </p>
+              </div>
+              <div className="bg-black/50 border border-emerald-500/40 rounded-xl p-4 space-y-1.5">
+                <span className="text-xs font-black uppercase tracking-wider text-emerald-400 block">
+                  {language === 'pt' ? '3. Awakened (Despertado)' : '3. Awakened'}
+                </span>
+                <p className="text-xs text-stone-300">
+                  {language === 'pt'
+                    ? 'Ativo para uso por tempo limitado (acumulável até 10 horas via Djinn\'s Lamp). Só gasta tempo equipado fora de PZ.'
+                    : 'Active for a limited duration (stackable up to 10 hours via Djinn\'s Lamp). Only drains time while equipped outside PZ.'}
                 </p>
               </div>
             </div>
 
             <PrerequisitesCard
               language={language}
-              title={language === 'pt' ? 'Estrutura e Desbloqueio dos 6 Slots da Relic Box' : 'Relic Box 6-Slot Unlock Structure'}
+              title={language === 'pt' ? 'Desbloqueio Permanente dos 8 Slots (Quests)' : 'Permanent Unlock of All 8 Slots (Quests)'}
               items={[
                 {
-                  label: language === 'pt' ? '1º e 2º Slots (Iniciais)' : '1st & 2nd Slots (Initial)',
-                  value: language === 'pt' 
-                    ? 'Desbloqueados com o NPC Melchior em Ankrahmun. Fale sobre "notes" para receber as instruções e iniciar a quest.' 
-                    : 'Unlocked with NPC Melchior in Ankrahmun. Talk to him about "notes" to get guided about the quest.',
+                  label: 'Slot 1',
+                  value: language === 'pt'
+                    ? 'The Notes of Melchior (NPC Melchior em Ankrahmun — fale "hi" e "notes")'
+                    : 'The Notes of Melchior (NPC Melchior in Ankrahmun — say "hi" and "notes")',
                 },
                 {
-                  label: language === 'pt' ? 'Desbloqueio do 3º Slot' : '3rd Slot Unlock',
-                  value: language === 'pt' ? 'Requer completar a Missão 1 da Relic Quest' : 'Requires completing Mission 1 of Relic Quest',
+                  label: 'Slot 2',
+                  value: 'The Djinn War Quest',
                 },
                 {
-                  label: language === 'pt' ? 'Desbloqueio do 4º Slot' : '4th Slot Unlock',
-                  value: language === 'pt' ? 'Requer completar a Missão 2 da Relic Quest' : 'Requires completing Mission 2 of Relic Quest',
+                  label: 'Slot 3',
+                  value: 'The Queen of the Banshee Quest',
                 },
                 {
-                  label: language === 'pt' ? 'Desbloqueio do 5º Slot (Novo)' : '5th Slot Unlock (New)',
-                  value: language === 'pt' ? 'Preço de desbloqueio: 30.000 gold (30k)' : 'Unlock price: 30,000 gold (30k)',
+                  label: 'Slot 4',
+                  value: 'The Annihilator Quest',
                 },
                 {
-                  label: language === 'pt' ? 'Desbloqueio do 6º Slot (Novo)' : '6th Slot Unlock (New)',
-                  value: language === 'pt' ? 'Preço de desbloqueio: 60.000 gold (60k)' : 'Unlock price: 60,000 gold (60k)',
+                  label: 'Slot 5',
+                  value: 'The Ancient Tombs Quest',
+                },
+                {
+                  label: 'Slot 6',
+                  value: 'The Khazdrakaar Quest',
+                },
+                {
+                  label: language === 'pt' ? 'Slots 7 e 8' : 'Slots 7 & 8',
+                  value: language === 'pt'
+                    ? 'Reservados para outras quests adicionais do servidor.'
+                    : 'Reserved for additional server quests.',
                 },
               ]}
             />
 
-            <NoticeCard type="info" title={language === 'pt' ? 'Guia Rápido: NPC Melchior em Ankrahmun' : 'Quick Guide: NPC Melchior in Ankrahmun'}>
+            {/* Djinn's Lamp */}
+            <NoticeCard type="info" title={language === 'pt' ? "Como Despertar Slots: Djinn's Lamp" : "How to Awaken Slots: Djinn's Lamp"}>
               {language === 'pt'
-                ? 'Para liberar seus primeiros slots de relíquia, viaje até Ankrahmun e encontre o sábio cego Melchior. Inicie a conversa dizendo "hi", em seguida fale "notes". Ele entregará as pistas necessárias para a missão de abertura do 1º e do 2º slots.'
-                : 'To unlock your initial relic slots, travel to Ankrahmun and locate the blind sage Melchior. Greet him with "hi", then say "notes". He will provide guidance and quest clues to unlock the 1st and 2nd slots.'}
+                ? 'Os slots são despertados individualmente usando uma Djinn\'s Lamp (10 cargas), comprada por 100 gold nos NPCs Gabel ou Malor após completar a Djinn War Quest (jogadores com acesso podem comprar para outros). Cada uso consome 1 carga e desperta/renova o slot por 1 hora ao custo fixo de 300 gold — independente de quantos slots estejam abertos. É possível acumular tempo no mesmo slot até o máximo de 10 horas.'
+                : 'Slots are individually awakened using a Djinn\'s Lamp (10 charges), bought for 100 gold from NPCs Gabel or Malor after completing the Djinn War Quest (players with access can buy for others). Each use consumes 1 charge and awakens/renews a slot for 1 hour at a fixed cost of 300 gold regardless of how many slots are open. Slot duration can be stacked up to a maximum of 10 hours.'}
             </NoticeCard>
+
+            {/* Relíquias Atualizadas e Multiplicadores de Energia */}
+            <div className="bg-black/50 border border-medieval-gold/20 rounded-xl p-5 space-y-3">
+              <h3 className="text-sm font-black uppercase tracking-widest text-medieval-gold">
+                {language === 'pt' ? 'Relíquias Atualizadas & Multiplicadores de Consumo de Slot' : 'Updated Relics & Slot Energy Multipliers'}
+              </h3>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs font-mono">
+                  <thead>
+                    <tr className="border-b border-medieval-gold/20 text-medieval-gold uppercase text-[10px]">
+                      <th className="py-2 pr-4">{language === 'pt' ? 'Relíquia' : 'Relic'}</th>
+                      <th className="py-2 pr-4">{language === 'pt' ? 'Efeito / Alteração Oficial' : 'Official Effect / Change'}</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-white/5 text-stone-300">
+                    <tr><td className="py-2 pr-4 font-bold text-white">Sage Gem</td><td className="py-2">+3 melee skill (antes +2) • 60 min (antes 30 min)</td></tr>
+                    <tr><td className="py-2 pr-4 font-bold text-white">Marksman Gem</td><td className="py-2">+3 distance skill (antes +2) • 60 min (antes 30 min)</td></tr>
+                    <tr><td className="py-2 pr-4 font-bold text-white">Guardian Gem</td><td className="py-2">+3 shielding skill (antes +2) • 60 min (antes 30 min)</td></tr>
+                    <tr><td className="py-2 pr-4 font-bold text-white">Spiritualist Gem</td><td className="py-2">60 min (antes 30 min)</td></tr>
+                    <tr><td className="py-2 pr-4 font-bold text-white">Ancestral Spirit Ring</td><td className="py-2">+3 Magic Level (antes +1) • Mana regen 1/18s (antes 1/36s)</td></tr>
+                    <tr><td className="py-2 pr-4 font-bold text-emerald-300">Bless Tome</td><td className="py-2">{language === 'pt' ? 'Voltou a ser relíquia • Multiplicador 0.5x (dobra duração do slot) • Preço: 10.000 gp (antes 25k)' : 'Functions as a relic again • 0.5x slot consumption (doubles slot duration) • Price: 10,000 gp (was 25k)'}</td></tr>
+                    <tr><td className="py-2 pr-4 font-bold text-sky-300">Radiance Lamp</td><td className="py-2">{language === 'pt' ? 'Multiplicador 0.25x (consome 75% menos energia de slot, quadruplicando duração)' : '0.25x slot consumption (75% less energy drain, quadrupling duration)'}</td></tr>
+                    <tr><td className="py-2 pr-4 font-bold text-amber-300">Golden Cheese</td><td className="py-2">{language === 'pt' ? 'Reduz em 5 segundos o tempo de respawn das criaturas derrotadas' : 'Reduces respawn time of defeated creatures by 5 seconds'}</td></tr>
+                    <tr><td className="py-2 pr-4 font-bold text-purple-300">Nightmare Horn</td><td className="py-2">{language === 'pt' ? 'Aplica-se exclusivamente a loot classificado como Rare e Very Rare' : 'Applies exclusively to loot classified as Rare and Very Rare'}</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
           {renderNavFooter(action)}
         </div>
@@ -1180,7 +1253,7 @@ export function CustomSystemsView({ language }: CustomSystemsViewProps) {
     {
       id: 'relic_box',
       name: language === 'pt' ? 'Relic Box' : 'Relic Box',
-      desc: language === 'pt' ? 'Container exclusivo de até 6 slots para relíquias mágicas e atributos únicos.' : 'Exclusive container with up to 6 slots for magical relics and unique attributes.',
+      desc: language === 'pt' ? 'Container exclusivo de até 8 slots com timers independentes e Djinn\'s Lamp.' : 'Exclusive container with up to 8 slots, independent timers, and Djinn\'s Lamp.',
       icon: '/images/miracle/features/relicbox.png'
     },
     {

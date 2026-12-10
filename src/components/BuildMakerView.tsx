@@ -376,11 +376,11 @@ export const BuildMakerView: React.FC<BuildMakerViewProps> = ({ language, setLan
             </div>
           </div>
 
-          {/* Actionbar-Style Relics row (6 slots) */}
+          {/* Actionbar-Style Relics grid (8 slots — Relic Box Rework Dez/2026) */}
           <div className="border-t border-medieval-gold/10 pt-2 shrink-0">
-            <span className="text-[8px] uppercase font-bold text-medieval-gold/50 mb-1 block tracking-wider text-center">{t('bm_relics')} (6)</span>
-            <div className="grid grid-cols-6 gap-1 justify-center max-w-[240px] mx-auto">
-              {[1, 2, 3, 4, 5, 6].map(idx => {
+            <span className="text-[8px] uppercase font-bold text-medieval-gold/50 mb-1 block tracking-wider text-center">{t('bm_relics')} (8)</span>
+            <div className="grid grid-cols-4 gap-1.5 justify-center max-w-[180px] mx-auto">
+              {[1, 2, 3, 4, 5, 6, 7, 8].map(idx => {
                 const relicId = `relic-${idx}` as SlotId;
                 return (
                   <InventorySlot key={idx} id={relicId} label={t('bm_slotRelic')} icon={Sparkles} item={currentBuild.equipment[relicId]} activeAttributesCount={getAttrCount(currentBuild, relicId)} onClick={createSlotClickHandler(activeBuild)} onRightClick={createSlotRightClickHandler(activeBuild)} />
