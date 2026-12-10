@@ -439,7 +439,7 @@ export function ProfessionsGuideView({ language, onNavigateToCalculator, selecte
             <p>{t('A forma mais simples de começar a treinar sua skill é usando o Gold Converter.', 'The simplest way to start training your skill is by using the Gold Converter.')}</p>
             
             <NoticeCard type="warning" title={t('Atenção: Ação Irreversível', 'Warning: Irreversible Action')}>
-              {t('O Gold Converter converte Gold para Platinum ou Platinum para Crystal. Essa ação não tem volta! O sucesso começa em 10% e sobe +0.2% a cada ponto de skill de alquimia.', 'The Gold Converter converts Gold to Platinum or Platinum to Crystal. There is no going back! Base success starts at 10% and increases by +0.2% per skill point.')}
+              {t('O Gold Converter converte Gold para Platinum ou Platinum para Crystal com 100% de sucesso (ação irreversível). Possui 20 cargas, pesa 5 oz e tem cooldown de 60 segundos entre ganhos de skill tries.', 'The Gold Converter converts Gold to Platinum or Platinum to Crystal with 100% success (irreversible action). It has 20 charges, weighs 5 oz, and has a 60-second cooldown between skill tries gained.')}
             </NoticeCard>
 
             <ul className="list-disc pl-5 space-y-3 mt-2">
@@ -448,7 +448,7 @@ export function ProfessionsGuideView({ language, onNavigateToCalculator, selecte
                 <MapLink poiId="alexander">
                   Alexander (Edron)
                 </MapLink>{' '}
-                {t('por 500gp (vem com 100 cargas).', 'for 500gp (comes with 100 charges).')}
+                {t('ou NPC Lily (Rookgaard) por 200gp (20 cargas, 5 oz).', 'or NPC Lily (Rookgaard) for 200gp (20 charges, 5 oz).')}
               </li>
               <li>
                 <strong className="text-medieval-gold">{t('Utilidade em Hunt:', 'Hunt Utility:')}</strong> {t('Levar alguns conversores para a hunt libera espaço de capacidade (cap) valioso ao converter moedas no chão.', 'Carrying a few converters during hunts saves valuable capacity by converting coins on the fly.')}
@@ -457,50 +457,58 @@ export function ProfessionsGuideView({ language, onNavigateToCalculator, selecte
 
             <h4 className="text-xl font-bold text-medieval-gold mt-8 mb-4" id="alchemy-crystals">{t('Encantamentos com Cristais', 'Crystal Enchantments')}</h4>
             <p>
-              {t('Os cristais são usados para dar bônus às suas armas de treino, que podem ser compradas no NPC', 'Crystals are used to give bonuses to your training weapons, which can be purchased from NPC')}{' '}
+              {t('Os cristais são usados para encantar armas de treino compradas no NPC', 'Crystals are used to enchant training weapons purchased from NPC')}{' '}
               <MapLink poiId="sam">
                 Sam em Thais
               </MapLink>{' '}
-              {t('ou para transformar seus summons em criaturas Elite.', 'or to transform your summons into Elite creatures.')}
+              {t('ou para transformar summons, criaturas e bosses em variantes Elite (ou Corrupted com Shadow Crystal).', 'or to transform summons, creatures, and bosses into Elite variants (or Corrupted with Shadow Crystal).')}
             </p>
             
-            <ul className="list-disc pl-5 space-y-2 mt-4">
+            <ul className="list-disc pl-5 space-y-2 mt-4 text-sm">
               <li>
-                <strong className="text-medieval-gold">{t('Fórmula de Encantamento (Armas de Treino):', 'Enchantment Formula (Training Weapons):')}</strong>
-                <div className="bg-stone-800/60 p-4 border border-medieval-gold/20 rounded-lg mt-2 mb-4 text-center">
-                  <code className="text-medieval-gold font-bold text-sm sm:text-base">X% base + (0.75% x Skill de Alquimia)</code>
-                </div>
+                <strong className="text-medieval-gold">{t('Chance Padronizada (Update Dez/2026):', 'Standardized Chance (Dec/2026 Update):')}</strong>{' '}
+                {t('30% fixo para armas de treino (3% para Training Spears) — não é mais influenciada pela Alchemy Skill.', 'Fixed 30% for training weapons (3% for Training Spears) — no longer influenced by Alchemy Skill.')}
+              </li>
+              <li>
+                <strong className="text-emerald-400">{t('Cristal Preservado na Falha:', 'Crystal Preserved on Failure:')}</strong>{' '}
+                {t('Quando o encantamento falha, apenas a arma de treino é destruída; o cristal permanece intacto. Em Training Spears, um único uso do cristal tenta repetidamente na stack até ter sucesso.', 'When a training weapon enchantment fails, only the weapon is destroyed; the crystal is preserved. On Training Spears, a single crystal use allows multiple attempts on a stack until it succeeds.')}
+              </li>
+              <li>
+                <strong className="text-sky-400">{t('Criaturas e Summons (100%):', 'Creatures & Summons (100%):')}</strong>{' '}
+                {t('100% de sucesso ao encantar criaturas ou summons; todos os cristais agora concedem duração de 1 hora em summons.', '100% success rate on creatures or summons; all crystals now grant 1-hour summon enchantments.')}
               </li>
             </ul>
-            
-            <p className="mb-4 text-sm text-yellow-500/80 italic">{t('Nota: Cristais não falham ao encantar summons!', 'Note: Crystals do not fail when enchanting summons!')}</p>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
               <div className="bg-black/40 border border-white/5 rounded-lg p-4 flex flex-col items-center text-center">
                 <img src="https://res.cloudinary.com/dc4nkbnkg/image/upload/spark.gif" alt="Spark Crystal" className="w-10 h-10 object-contain drop-shadow-[0_0_5px_rgba(0,0,0,0.8)] mb-2" />
                 <h5 className="font-bold text-blue-400 mb-2">Spark Crystal</h5>
                 <p className="text-sm">
-                  <strong className="text-medieval-gold">20% base</strong> {t('para Encantar armas', 'to Enchant weapons')}<br/><br/>
-                  {t('Summons Elite Nível 1 por 75min', 'Elite Summons Level 1 for 75min')}<br/>
-                  <span className="text-emerald-400 text-xs">(+10% HP, ATK, DEF, Speed)</span>
+                  <strong className="text-medieval-gold">30% fixo</strong> {t('(3% Spears)', '(3% Spears)')}<br/><br/>
+                  {t('Summon/Criatura Elite 1 por 1h (100%)', 'Elite 1 Summon/Creature for 1h (100%)')}
                 </p>
               </div>
               <div className="bg-black/40 border border-white/5 rounded-lg p-4 flex flex-col items-center text-center">
                 <img src="https://res.cloudinary.com/dc4nkbnkg/image/upload/lightining.gif" alt="Lightning Crystal" className="w-10 h-10 object-contain drop-shadow-[0_0_5px_rgba(0,0,0,0.8)] mb-2" />
                 <h5 className="font-bold text-purple-400 mb-2">Lightning Crystal</h5>
                 <p className="text-sm">
-                  <strong className="text-medieval-gold">15% base</strong> {t('para Encantar armas', 'to Enchant weapons')}<br/><br/>
-                  {t('Summons Elite Nível 2 por 60min', 'Elite Summons Level 2 for 60min')}<br/>
-                  <span className="text-emerald-400 text-xs">(+20% HP, DEF, 10% ATK, Speed)</span>
+                  <strong className="text-medieval-gold">30% fixo</strong> {t('(3% Spears)', '(3% Spears)')}<br/><br/>
+                  {t('Summon/Criatura Elite 2 por 1h (100%)', 'Elite 2 Summon/Creature for 1h (100%)')}
                 </p>
               </div>
               <div className="bg-black/40 border border-white/5 rounded-lg p-4 flex flex-col items-center text-center">
                 <img src="https://res.cloudinary.com/dc4nkbnkg/image/upload/inferno.gif" alt="Inferno Crystal" className="w-10 h-10 object-contain drop-shadow-[0_0_5px_rgba(0,0,0,0.8)] mb-2" />
                 <h5 className="font-bold text-red-500 mb-2">Inferno Crystal</h5>
                 <p className="text-sm">
-                  <strong className="text-medieval-gold">10% base</strong> {t('para Encantar armas', 'to Enchant weapons')}<br/><br/>
-                  {t('Summons Elite Nível 3 por 45min', 'Elite Summons Level 3 for 45min')}<br/>
-                  <span className="text-emerald-400 text-xs">(+30% HP, DEF, 15% ATK, Speed)</span>
+                  <strong className="text-medieval-gold">30% fixo</strong> {t('(3% Spears)', '(3% Spears)')}<br/><br/>
+                  {t('Summon/Criatura Elite 3 por 1h (100%)', 'Elite 3 Summon/Creature for 1h (100%)')}
+                </p>
+              </div>
+              <div className="bg-black/40 border border-purple-500/30 rounded-lg p-4 flex flex-col items-center text-center">
+                <h5 className="font-bold text-fuchsia-400 mb-2">Shadow Crystal</h5>
+                <p className="text-sm">
+                  <strong className="text-medieval-gold">30% fixo</strong> {t('(3% Spears)', '(3% Spears)')}<br/><br/>
+                  {t('Drop de criaturas Corrupted. Encanta Shadow Training Weapons e invoca Corrupted (1h, 100%).', 'Loot from Corrupted creatures. Enchants Shadow Training Weapons and summons Corrupted creatures (1h, 100%).')}
                 </p>
               </div>
             </div>
@@ -515,22 +523,24 @@ export function ProfessionsGuideView({ language, onNavigateToCalculator, selecte
               <li><strong className="text-blue-400">Spark:</strong> {t('Intervalo de ataque -10% | Shielding +10%.', 'Attack interval -10% | Shielding +10%.')}</li>
               <li><strong className="text-purple-400">Lightning:</strong> {t('Intervalo de ataque -15% | Shielding +15%.', 'Attack interval -15% | Shielding +15%.')}</li>
               <li><strong className="text-red-500">Inferno:</strong> {t('Intervalo de ataque -20% | Shielding +20%.', 'Attack interval -20% | Shielding +20%.')}</li>
+              <li><strong className="text-fuchsia-400">Shadow:</strong> {t('Intervalo de ataque -20% | Cargas: 14.400 (Melee/Spear), 28.800 (Shield), 10.800 (Wand).', 'Attack interval -20% | Charges: 14,400 (Melee/Spear), 28,800 (Shield), 10,800 (Wand).')}</li>
             </ul>
 
-            <h4 className="text-xl font-bold text-medieval-gold mt-8 mb-4" id="alchemy-overcharge">{t('Rune Overcharging (Cargas em Dobro)', 'Rune Overcharging (Double Charges)')}</h4>
+            <h4 className="text-xl font-bold text-medieval-gold mt-8 mb-4" id="alchemy-overcharge">{t('Rune Crucible, Pure Energies & Mystic Bag', 'Rune Crucible, Pure Energies & Mystic Bag')}</h4>
             <div className="flex flex-col sm:flex-row gap-6 items-start">
               <div className="flex-1 space-y-4">
                 <p>
-                  {t('Usando', 'Using')} <strong className="text-purple-400">Pure Energy</strong> {t('(dropa de qualquer monstro elite e tem duração de 5min), você pode tentar dobrar as cargas de uma runa.', '(drops from any elite monster and lasts 5min), you can try to double the charges of a rune.')}
+                  <strong className="text-purple-400">Rune Crucible:</strong>{' '}
+                  {t('Novo item obtido de criaturas Elite capaz de dobrar cargas de runas com 100% de sucesso, exigindo apenas a Alchemy Skill mínima e a quantidade específica de Pure Energies da runa.', 'New item obtained from Elite creatures capable of doubling rune charges with 100% success, requiring only the minimum Alchemy Skill and the rune-specific amount of Pure Energies.')}
                 </p>
-                <div className="bg-red-900/20 p-4 border border-red-500/30 rounded-lg text-sm">
-                  <strong className="text-red-400 block mb-1">{t('Atenção:', 'Attention:')}</strong> 
-                  {t('A Pure Energy perde 20% de força a cada minuto. Tem que ser rápido!', 'Pure Energy loses 20% of its strength every minute. You have to be fast!')}
+                <p>
+                  <strong className="text-amber-300">{t('Dano de Runas com Pure Energies:', 'Rune Damage with Pure Energies:')}</strong>{' '}
+                  {t('Pure Energy, Intense Pure Energy e Concentrated Pure Energy (vendidas no NPC Alexander) podem ser equipadas no arrow slot (ou dentro de uma Mystic Bag equipada no arrow slot) para adicionar um bônus base + multiplicador de Alchemy Skill ao dano das runas. Uma carga é consumida a cada uso da runa no alvo.', 'Pure Energy, Intense Pure Energy, and Concentrated Pure Energy (sold by NPC Alexander) can be equipped in the arrow slot (or inside a Mystic Bag equipped there) to add a base bonus + Alchemy Skill multiplier to rune damage. Consumed per rune use on target.')}
+                </p>
+                <div className="bg-purple-900/20 p-4 border border-purple-500/30 rounded-lg text-sm">
+                  <strong className="text-purple-300 block mb-1">{t('Mystic Bag (Selada -> Container de 8 Slots):', 'Mystic Bag (Sealed -> 8-Slot Container):')}</strong>
+                  {t('Mystic Bags agora vêm seladas e exigem 3 cargas de Unbound Rune para quebrar o selo. Ao abrir, você recebe 1 Mystic Rune aleatória e a bag se torna um container de 8 slots com integridade para armazenar Pure Energies (ao chegar a 0%, é destruída e o conteúdo vai para a main backpack).', 'Mystic Bags are now obtained sealed and require 3 Unbound Rune charges to unseal. Upon unsealing, you receive 1 random Mystic Rune and the bag becomes an 8-slot container with integrity to store Pure Energies (at 0%, it breaks and transfers contents to your main backpack).')}
                 </div>
-                <ul className="list-disc pl-5 space-y-2 mt-2 text-sm">
-                  <li><strong className="text-medieval-gold">{t('Regra:', 'Rule:')}</strong> {t('Uma runa só pode ser "overcharged" uma vez. Nada de fazer pilhas infinitas.', 'A rune can only be "overcharged" once. No infinite stacking.')}</li>
-                  <li><strong className="text-medieval-gold">{t('Especialização:', 'Specialization:')}</strong> {t('Runas como Sudden Death, Ultimate Healing e Paralyze exigem a profissão de Alquimista.', 'Runes like Sudden Death, Ultimate Healing, and Paralyze require the Alchemist profession.')}</li>
-                </ul>
               </div>
               <div className="flex-shrink-0 mx-auto sm:mx-0">
                 <img src="https://res.cloudinary.com/dc4nkbnkg/image/upload/pure_energy.gif" alt="Pure Energy" className="w-16 h-16 object-contain drop-shadow-[0_0_10px_rgba(168,85,247,0.8)]" />
@@ -538,14 +548,13 @@ export function ProfessionsGuideView({ language, onNavigateToCalculator, selecte
             </div>
 
             <div className="bg-purple-900/20 p-4 border border-purple-500/30 rounded-lg mt-6 text-center flex flex-col items-center gap-4">
-              <span className="block text-medieval-gold text-sm uppercase tracking-widest">{t('Critério de duplicação com Pure Energy:', 'Duplication criteria with Pure Energy:')}</span>
-              <code className="text-white font-bold text-sm sm:text-base">{t('Skill Necessária = (Magic Level da runa × 2) + 10', 'Required Skill = (Rune Magic Level × 2) + 10')}</code>
+              <span className="block text-medieval-gold text-sm uppercase tracking-widest">{t('Tabela Completa do Rune Crucible (28 Runas — 100% Sucesso):', 'Full Rune Crucible Table (28 Runes — 100% Success):')}</span>
               
               <button 
                 onClick={() => onNavigateToCalculator && onNavigateToCalculator('alchemy')}
                 className="px-4 py-2 bg-gradient-to-r from-medieval-gold to-yellow-600 text-black font-black uppercase tracking-widest text-xs rounded hover:scale-105 transition-transform shadow-[0_0_15px_rgba(197,160,89,0.3)] mt-2"
               >
-                {t('Acessar Calculadora de Alchemy', 'Access Alchemy Calculator')}
+                {t('Acessar Calculadora de Alchemy & Rune Crucible', 'Access Alchemy & Rune Crucible Calculator')}
               </button>
             </div>
 
@@ -677,7 +686,7 @@ export function ProfessionsGuideView({ language, onNavigateToCalculator, selecte
                 <h5 className="font-bold text-gray-300 mb-2">Pick</h5>
                 <ul className="text-sm space-y-1 text-left inline-block w-full">
                   <li><strong className="text-medieval-gold">{t('Mining Skill:', 'Mining Skill:')}</strong> 10</li>
-                  <li><strong className="text-red-400">{t('Break Rate:', 'Break Rate:')}</strong> 0.2%</li>
+                  <li><strong className="text-red-400">{t('Break Rate:', 'Break Rate:')}</strong> 1.8% <span className="text-[10px] text-stone-500 line-through">0.2%</span></li>
                   <li><strong className="text-cyan-300">{t('Pedras Elegíveis:', 'Target Stones:')}</strong> Tier 1</li>
                   <li className="text-[11px] text-stone-400">{t('Extrai fragmentos de lava holes, ice holes e mossy stones.', 'Drops fragments from lava holes, ice holes and mossy stones.')}</li>
                 </ul>
@@ -688,7 +697,7 @@ export function ProfessionsGuideView({ language, onNavigateToCalculator, selecte
                 <h5 className="font-bold text-green-300 mb-2">Modified Pick</h5>
                 <ul className="text-sm space-y-1 text-left inline-block w-full">
                   <li><strong className="text-medieval-gold">{t('Mining Skill:', 'Mining Skill:')}</strong> 20</li>
-                  <li><strong className="text-red-400">{t('Break Rate:', 'Break Rate:')}</strong> 0.6%</li>
+                  <li><strong className="text-red-400">{t('Break Rate:', 'Break Rate:')}</strong> 1.4% <span className="text-[10px] text-stone-500 line-through">0.6%</span></li>
                   <li><strong className="text-cyan-300">{t('Pedras Elegíveis:', 'Target Stones:')}</strong> Tier 1-2</li>
                   <li className="text-[11px] text-blue-300">Tier 1: +2.5% break, +50% drop</li>
                 </ul>
@@ -699,7 +708,7 @@ export function ProfessionsGuideView({ language, onNavigateToCalculator, selecte
                 <h5 className="font-bold text-sky-300 mb-2">Advanced Pick</h5>
                 <ul className="text-sm space-y-1 text-left inline-block w-full">
                   <li><strong className="text-medieval-gold">{t('Mining Skill:', 'Mining Skill:')}</strong> 30</li>
-                  <li><strong className="text-red-400">{t('Break Rate:', 'Break Rate:')}</strong> 1.0%</li>
+                  <li><strong className="text-amber-300">{t('Break Rate:', 'Break Rate:')}</strong> 1.0%</li>
                   <li><strong className="text-cyan-300">{t('Pedras Elegíveis:', 'Target Stones:')}</strong> Tier 1-3</li>
                   <li className="text-[11px] text-blue-300">Tier 1: +5% break, +100% drop<br/>Tier 2: +2.5% break, +50% drop</li>
                 </ul>
@@ -710,7 +719,7 @@ export function ProfessionsGuideView({ language, onNavigateToCalculator, selecte
                 <h5 className="font-bold text-purple-300 mb-2">Enhanced Pick</h5>
                 <ul className="text-sm space-y-1 text-left inline-block w-full">
                   <li><strong className="text-medieval-gold">{t('Mining Skill:', 'Mining Skill:')}</strong> 40</li>
-                  <li><strong className="text-red-400">{t('Break Rate:', 'Break Rate:')}</strong> 1.4%</li>
+                  <li><strong className="text-emerald-400">{t('Break Rate:', 'Break Rate:')}</strong> 0.6% <span className="text-[10px] text-stone-500 line-through">1.4%</span></li>
                   <li><strong className="text-cyan-300">{t('Pedras Elegíveis:', 'Target Stones:')}</strong> Tier 1-4</li>
                   <li className="text-[11px] text-blue-300">Tier 1: +7.5% break, +150% drop<br/>Tier 2: +5% break, +100% drop<br/>Tier 3: +2.5% break, +50% drop</li>
                 </ul>
@@ -721,7 +730,7 @@ export function ProfessionsGuideView({ language, onNavigateToCalculator, selecte
                 <h5 className="font-bold text-amber-400 mb-2">Golden Pick</h5>
                 <ul className="text-sm space-y-1 text-left inline-block w-full">
                   <li><strong className="text-medieval-gold">{t('Mining Skill:', 'Mining Skill:')}</strong> 50</li>
-                  <li><strong className="text-red-400">{t('Break Rate:', 'Break Rate:')}</strong> 1.8%</li>
+                  <li><strong className="text-emerald-400">{t('Break Rate:', 'Break Rate:')}</strong> 0.2% <span className="text-[10px] text-stone-500 line-through">1.8%</span></li>
                   <li><strong className="text-cyan-300">{t('Pedras Elegíveis:', 'Target Stones:')}</strong> Tier 1-4</li>
                   <li className="text-[11px] text-amber-300">Tier 1: +10% break, +200% drop<br/>Tier 2: +7.5% break, +150% drop<br/>Tier 3: +5% break, +100% drop<br/>Tier 4: +2.5% break, +50% drop</li>
                 </ul>

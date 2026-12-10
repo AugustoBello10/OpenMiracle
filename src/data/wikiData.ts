@@ -57,9 +57,6 @@ export const CRAFT_ITEMS = [
       { name: "Fiery Stone", multiplier: 1.0, req: "5 Glimmering Soils", materials: [{ name: "Glimmering Soil", amount: 5 }], img: "/images/miracle/features/7511.gif" },
       { name: "Earth Stone", multiplier: 1.0, req: "5 Natural Soils", materials: [{ name: "Natural Soil", amount: 5 }], img: "/images/miracle/features/7601.gif" },
       { name: "Frozen Stone", multiplier: 1.0, req: "5 Frozen Ores", materials: [{ name: "Frozen Ore", amount: 5, img: "/images/miracle/items/frozen_ore_8353.gif" }], img: "/images/miracle/features/7602.gif" },
-      { name: "Onyx", multiplier: 0.5, req: "10 Onyx Fragments", materials: [{ name: "Onyx Fragment", amount: 10 }], img: "/images/miracle/features/8350.gif" },
-      { name: "Convergence Crystal", multiplier: 1.0, req: "1 Rare Crystal + 5 Shiny Stones", materials: [{ name: "Rare Crystal", amount: 1 }, { name: "Shiny Stone", amount: 5 }], img: "/images/miracle/features/8181.gif" },
-      { name: "Prismatic Crystal", multiplier: 1.0, req: "1 Rare Crystal + 5 Prismatic Stones", materials: [{ name: "Rare Crystal", amount: 1 }, { name: "Prismatic Stone", amount: 5 }], img: "/images/miracle/features/8180.gif" },
     ]
   },
   {

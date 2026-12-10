@@ -6,11 +6,11 @@ interface MiningCalculatorProps {
 }
 
 const PICKS = [
-  { name: 'Pick', minSkill: 10, mineBonus: 0, dropMultiplier: 1.0, fragility: 0.2, tiers: 'Tier 1' },
-  { name: 'Modified Pick', minSkill: 20, mineBonus: 2.5, dropMultiplier: 1.5, fragility: 0.6, tiers: 'Tier 1-2' },
+  { name: 'Pick', minSkill: 10, mineBonus: 0, dropMultiplier: 1.0, fragility: 1.8, tiers: 'Tier 1' },
+  { name: 'Modified Pick', minSkill: 20, mineBonus: 2.5, dropMultiplier: 1.5, fragility: 1.4, tiers: 'Tier 1-2' },
   { name: 'Advanced Pick', minSkill: 30, mineBonus: 5.0, dropMultiplier: 2.0, fragility: 1.0, tiers: 'Tier 1-3' },
-  { name: 'Enhanced Pick', minSkill: 40, mineBonus: 7.5, dropMultiplier: 2.5, fragility: 1.4, tiers: 'Tier 1-4' },
-  { name: 'Golden Pick', minSkill: 50, mineBonus: 10.0, dropMultiplier: 3.0, fragility: 1.8, tiers: 'Tier 1-4' },
+  { name: 'Enhanced Pick', minSkill: 40, mineBonus: 7.5, dropMultiplier: 2.5, fragility: 0.6, tiers: 'Tier 1-4' },
+  { name: 'Golden Pick', minSkill: 50, mineBonus: 10.0, dropMultiplier: 3.0, fragility: 0.2, tiers: 'Tier 1-4' },
 ];
 
 export function MiningCalculator({ t }: MiningCalculatorProps) {

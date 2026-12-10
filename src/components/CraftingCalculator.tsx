@@ -65,8 +65,8 @@ export const CraftingCalculator: React.FC<CraftingCalculatorProps> = ({ t, CRAFT
 
     let totalCost = 0;
     const materials = selectedItem.materials.map((mat: any) => {
-      const isNonConsumable = mat.name.toLowerCase() === 'onyx';
-      const totalNeeded = isNonConsumable ? (mat.amount * quantityNum) : (mat.amount * expectedAttempts);
+      // Major Update Part 1: Onyx agora é consumida no craft de Mystic Runes independente de sucesso ou falha
+      const totalNeeded = mat.amount * expectedAttempts;
       const unitPrice = Number(materialPrices[mat.name]) || 0;
       totalCost += totalNeeded * unitPrice;
       
