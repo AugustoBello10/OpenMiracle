@@ -2256,7 +2256,20 @@ export default function App() {
                           </div>
                         </div>
                         
-                        <div className="mt-8 max-w-3xl mx-auto">
+                        <div className="mt-8 max-w-3xl mx-auto space-y-4">
+                          <div className="p-4 bg-amber-950/35 border border-amber-500/40 rounded-xl text-left space-y-2">
+                            <h3 className="text-amber-300 font-black uppercase text-xs tracking-widest">
+                              {language === 'pt'
+                                ? 'Aviso — Fórmula Reformulada (Major Update Dez/2026)'
+                                : 'Notice — Reworked Formula (Dec/2026 Major Update)'}
+                            </h3>
+                            <p className="text-xs text-stone-300 leading-relaxed">
+                              {language === 'pt'
+                                ? 'No Major Update Part 1, a fórmula de encantamento foi reformulada: o encantamento agora tem sucesso sempre que ao menos um atributo possuir um nível elegível na rolagem (eliminando a penalidade da antiga média). Os valores percentuais exibidos acima servem apenas como referência histórica até a publicação oficial dos novos coeficientes na wiki do Miracle. Além disso: Arcane Orb passou de 1.000 para 1.500 gp, itens podem ser encantados equipados e drops com atributos vêm selados (Unbound Rune).'
+                                : 'In Major Update Part 1, the enchantment formula was reworked: enchantment now succeeds whenever at least one attribute has an eligible level based on the roll (removing the old average penalty). Percentages shown above remain as pre-update reference until official coefficients are published on the Miracle wiki. Also note: Arcane Orb price increased from 1,000 to 1,500 gp, items can be enchanted while equipped, and attributed drops arrive sealed (Unbound Rune).'}
+                            </p>
+                          </div>
+
                           <div className="medieval-card p-6 space-y-4">
                             <h3 className="text-medieval-gold font-black uppercase text-sm tracking-widest">
                               {t('understandFormula')}
@@ -2270,7 +2283,9 @@ export default function App() {
                             <div className="mt-4 p-4 bg-medieval-red/10 border border-medieval-red/20 rounded-lg flex items-start gap-3">
                               <AlertTriangle className="w-5 h-5 text-medieval-red shrink-0 mt-0.5" />
                               <p className="text-[10px] text-medieval-text/60 italic uppercase tracking-tighter">
-                                Atenção: Atributos com menos níveis que a classe do item (ex: ML) usam apenas seus níveis disponíveis no cálculo.
+                                {language === 'pt'
+                                  ? 'Atenção: Atributos com menos níveis que a classe do item (ex: ML) usam apenas seus níveis disponíveis no cálculo.'
+                                  : 'Note: Attributes with fewer tiers than the item class (e.g., ML) only use their available tiers in the calculation.'}
                               </p>
                             </div>
                           </div>

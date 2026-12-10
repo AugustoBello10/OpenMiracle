@@ -268,9 +268,43 @@ export function CustomSystemsView({ language }: CustomSystemsViewProps) {
             <div className="space-y-6 text-gray-300 leading-relaxed font-sans text-sm sm:text-base">
               <p>
                 {language === 'pt'
-                  ? 'No Miracle 7.4, monstros podem dropar itens com atributos místicos únicos ou você mesmo pode adicionar atributos aos seus equipamentos utilizando runas e orbes especiais.'
-                  : 'In Miracle 7.4, monsters can drop gear with unique mystic attributes, or you can enchant them yourself using special runes and orbs.'}
+                  ? 'No Miracle 7.4, monstros podem dropar equipamentos com atributos místicos em estado selado (borda vermelha) ou você mesmo pode encantar seus equipamentos — inclusive diretamente enquanto estão equipados no seu personagem.'
+                  : 'In Miracle 7.4, monsters can drop equipment with mystic attributes in a sealed state (red frame), or you can enchant your gear yourself — now directly while equipped in your inventory.'}
               </p>
+
+              {/* EQUIPAMENTOS SELADOS & UNBOUND RUNE */}
+              <div className="bg-black/60 p-5 rounded-xl border border-red-500/30 space-y-3">
+                <h3 className="text-base font-bold text-red-400 uppercase tracking-wider">
+                  {language === 'pt' ? 'Equipamentos Selados (Red Frame) & Unbound Rune' : 'Sealed Equipment (Red Frame) & Unbound Rune'}
+                </h3>
+                <ul className="list-disc list-inside space-y-2 text-xs sm:text-sm text-stone-300">
+                  <li>
+                    {language === 'pt'
+                      ? 'Equipamentos com atributos dropados por criaturas vêm em estado selado (identificados por uma borda vermelha) e exigem uma Unbound Rune para revelar os atributos.'
+                      : 'Equipment with attributes dropped by monsters is obtained in a sealed state (identified by a red frame) and requires an Unbound Rune to reveal its attributes.'}
+                  </li>
+                  <li>
+                    {language === 'pt'
+                      ? 'A Unbound Rune possui 5 cargas e é vendida pelo NPC Alexander (Edron) e pela NPC Lily (Rookgaard).'
+                      : 'The Unbound Rune has 5 charges and can be purchased from NPC Alexander (Edron) and NPC Lily (Rookgaard).'}
+                  </li>
+                  <li>
+                    {language === 'pt'
+                      ? 'Custo de cargas proporcional à classe do item: Classe 1 consome 1 carga, Classe 2 consome 2 cargas, até Classe 5 consumindo 5 cargas.'
+                      : 'Charge consumption scales with equipment class: Class 1 consumes 1 charge, Class 2 consumes 2 charges, up to Class 5 consuming 5 charges.'}
+                  </li>
+                  <li>
+                    {language === 'pt'
+                      ? 'Quebrar o selo garante pelo menos 1 atributo, com chance de revelar atributos adicionais até o limite da classe do item (quanto mais atributos revelados, mais raro o resultado).'
+                      : 'Breaking a seal guarantees at least 1 attribute, with a chance to reveal additional attributes up to the item\'s class limit (the higher the number of attributes, the rarer the roll).'}
+                  </li>
+                  <li>
+                    {language === 'pt'
+                      ? 'Equipamentos selados não podem receber Mystic Runes. Usar uma Fiery Stone em um equipamento selado apenas quebra o selo (não gera Pulverized Ores).'
+                      : 'Sealed equipment cannot be enchanted with Mystic Runes. Using a Fiery Stone on a sealed item only breaks the seal (does not provide Pulverized Ores).'}
+                  </li>
+                </ul>
+              </div>
 
               <StepList
                 language={language}
@@ -280,30 +314,30 @@ export function CustomSystemsView({ language }: CustomSystemsViewProps) {
                     step: 1,
                     title: language === 'pt' ? 'Obter uma Mystic Rune' : 'Acquire a Mystic Rune',
                     description: language === 'pt'
-                      ? 'Consiga uma Mystic Rune através do drop de criaturas, baús ou negociando com outros jogadores no Player Shop.'
-                      : 'Obtain a Mystic Rune from monster drops, chests, or purchasing from other players.',
+                      ? 'Consiga uma Mystic Rune através de Mystic Bags (3 cargas de Unbound Rune), craft (1x Onyx consumida em sucesso ou falha) ou Player Shop.'
+                      : 'Obtain a Mystic Rune from sealed Mystic Bags (3 Unbound Rune charges), crafting (1x Onyx consumed on success or failure), or Player Shop.',
                   },
                   {
                     step: 2,
-                    title: language === 'pt' ? 'Adicionar Arcane Orbs' : 'Add Arcane Orbs',
+                    title: language === 'pt' ? 'Adicionar Arcane Orbs (1.500 gp)' : 'Add Arcane Orbs (1,500 gp)',
                     description: language === 'pt'
-                      ? 'Compre Arcane Orbs no NPC Alexander em Edron para aumentar suas chances. O Grand Arcane Orb aumenta a chance de sucesso em +50%.'
-                      : 'Buy Arcane Orbs from NPC Alexander in Edron. The Grand Arcane Orb boosts success rate by +50%.',
+                      ? 'Compre Arcane Orbs no NPC Alexander em Edron por 1.500 gold (antes 1.000 gold). A fórmula de encantamento foi reformulada: o encantamento tem sucesso sempre que ao menos um atributo possuir um nível elegível na rolagem.'
+                      : 'Buy Arcane Orbs from NPC Alexander in Edron for 1,500 gold (was 1,000 gold). The enchantment formula was reworked: enchantment now succeeds whenever at least one attribute has an eligible level based on the roll.',
                   },
                   {
                     step: 3,
-                    title: language === 'pt' ? 'Aplicar o Encantamento' : 'Apply the Enchantment',
+                    title: language === 'pt' ? 'Aplicar o Encantamento (Inclusive Equipado)' : 'Apply the Enchantment (Even While Equipped)',
                     description: language === 'pt'
-                      ? 'Dê Use na runa ou orbe e clique sobre a arma ou armadura elegível. Se tiver sucesso, o atributo será gravado no item.'
-                      : 'Use the rune or orb onto the eligible equipment. On success, the attribute is permanently etched onto the gear.',
+                      ? 'Dê Use na runa ou orbe e clique sobre o equipamento elegível — não é mais necessário desequipar o item do corpo.'
+                      : 'Use the rune or orb on the eligible equipment — you can now enchant items directly while equipped in your inventory.',
                   },
                 ]}
               />
 
-              <NoticeCard type="warning" title={language === 'pt' ? 'Regra de Morte: Perda de Atributos (20%)' : 'Death Rule: 20% Attribute Loss'}>
+              <NoticeCard type="warning" title={language === 'pt' ? 'Regra de Morte: Perda de Atributos (20%) & Arcane Guardian' : 'Death Rule: 20% Attribute Loss & Arcane Guardian'}>
                 {language === 'pt'
-                  ? 'Ao morrer no jogo, existe 20% de chance de que um atributo encantado se quebre e seja perdido. Para se proteger totalmente contra essa perda, você deve comprar a 6ª bênção chamada "The Arcane Guardian" com o NPC Humphrey em Carlin ou com Eremo.'
-                  : 'Upon death, there is a 20% chance an enchanted attribute will break. Protect your items by acquiring the 6th blessing "The Arcane Guardian" from NPC Humphrey in Carlin or Eremo.'}
+                  ? 'Ao morrer, existe 20% de chance de um atributo encantado quebrar. Proteja seus itens com a 6ª bênção "The Arcane Guardian" (Humphrey em Carlin ou Eremo): custo Level² gold (teto de 200 gp × Level), e duração consumida apenas fora de PZ com pelo menos 1 equipamento com atributos equipado.'
+                  : 'Upon death, there is a 20% chance an enchanted attribute breaks. Protect your gear with "The Arcane Guardian" blessing (Humphrey in Carlin or Eremo): costs Level² gold (capped at 200 gp × Level), with duration consumed only outside PZ while wearing at least 1 attributed item.'}
               </NoticeCard>
             </div>
             {renderNavFooter(action)}
@@ -350,9 +384,23 @@ export function CustomSystemsView({ language }: CustomSystemsViewProps) {
 
             <p>
               {language === 'pt'
-                ? 'Todo o procedimento da forja ocorre dentro de um baú especial chamado Exaltation Chest, que pode ser encontrado no mapa dentro de Dwacatra (Kazordoon) ou adquirido na Store do jogo para colocar na sua casa.'
-                : 'All forge procedures take place inside an Exaltation Chest, which can be found in Dwacatra (Kazordoon) or purchased in the in-game Store for your house.'}
+                ? 'Todo o procedimento da forja ocorre dentro de um Exaltation Chest (encontrado em Dwacatra/Kazordoon ou comprado do NPC A Sweaty Cyclops — removido da Store). O processo segue o formato original: use um Crystal Reagent diretamente sobre o Exaltation Chest contendo os equipamentos e materiais necessários.'
+                : 'All forge procedures take place inside an Exaltation Chest (found in Dwacatra/Kazordoon or purchased from NPC A Sweaty Cyclops — removed from the Store). Forging follows the original format: use a Crystal Reagent directly on the Exaltation Chest containing the required equipment and materials.'}
             </p>
+
+            {/* MUDANÇAS GERAIS DA FORJA */}
+            <div className="bg-black/60 p-4 rounded-xl border border-medieval-gold/20 space-y-2 text-xs sm:text-sm text-stone-300">
+              <h3 className="text-sm font-bold text-medieval-gold uppercase tracking-wider">
+                {language === 'pt' ? 'Economia & Materiais da Forja (Atualizado Dez/2026)' : 'Forge Economy & Materials (Updated Dec/2026)'}
+              </h3>
+              <ul className="list-disc list-inside space-y-1.5">
+                <li>{language === 'pt' ? 'Crystal Reagents e Gems (Red, Blue, Violet, Green, Yellow, Black e Rainbow) agora são vendidos em NPCs de joias.' : 'Crystal Reagents and Gems (Red, Blue, Violet, Green, Yellow, Black, and Rainbow) are now sold by jewelry NPCs.'}</li>
+                <li>{language === 'pt' ? 'Dust Converter reduzido de 1.000 para 500 gold (também vendido pela NPC Lily em Rookgaard).' : 'Dust Converter price reduced from 1,000 to 500 gold (also sold by NPC Lily in Rookgaard).'}</li>
+                <li>{language === 'pt' ? 'Slivers necessários para criar 1 Exalted Core reduzidos de 10 para 5 — e agora podem ser convertidos usando o Dust Converter.' : 'Slivers required to create 1 Exalted Core reduced from 10 to 5 — and can now be converted via Dust Converter.'}</li>
+                <li>{language === 'pt' ? 'Shiny Stones usadas diretamente em Crystal Reagents transformam-nos em Convergence Crystals (sem crafting).' : 'Shiny Stones can be used directly on Crystal Reagents to create Convergence Crystals (no crafting required).'}</li>
+                <li>{language === 'pt' ? 'Prismatic Stones usadas diretamente em Rare Crystals transformam-nos em Prismatic Crystals (sem crafting).' : 'Prismatic Stones can be used directly on Rare Crystals to create Prismatic Crystals (no crafting required).'}</li>
+              </ul>
+            </div>
 
             {/* FUSÃO */}
             <div className="space-y-4 pt-4 border-t border-medieval-gold/20">
@@ -428,6 +476,30 @@ export function CustomSystemsView({ language }: CustomSystemsViewProps) {
                 </div>
               </div>
 
+              {/* TABELA DE DOWNGRADE DE FUSÃO (ANTES VS DEPOIS) */}
+              <div className="bg-black/60 p-4 rounded-xl border border-emerald-500/25 space-y-3">
+                <h4 className="text-sm font-bold text-emerald-400 uppercase tracking-wider">
+                  {language === 'pt' ? 'Chances de Rebaixamento (Downgrade) na Fusão por Classe' : 'Fusion Tier Downgrade Chances by Class'}
+                </h4>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse text-xs font-mono">
+                    <thead>
+                      <tr className="border-b border-medieval-gold/20 text-medieval-gold uppercase text-[10px]">
+                        <th className="py-2 pr-4">{language === 'pt' ? 'Classificação' : 'Classification'}</th>
+                        <th className="py-2 pr-4">{language === 'pt' ? 'Antes' : 'Before'}</th>
+                        <th className="py-2">{language === 'pt' ? 'Atual (Dez/2026)' : 'Current (Dec/2026)'}</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-white/5 text-stone-300">
+                      <tr><td className="py-1.5 pr-4 font-bold text-emerald-300">Class 2</td><td className="py-1.5 pr-4 text-stone-500 line-through">50%</td><td className="py-1.5 font-bold text-emerald-400">40%</td></tr>
+                      <tr><td className="py-1.5 pr-4 font-bold text-sky-300">Class 3</td><td className="py-1.5 pr-4 text-stone-500 line-through">50%</td><td className="py-1.5 font-bold text-emerald-400">30%</td></tr>
+                      <tr><td className="py-1.5 pr-4 font-bold text-purple-300">Class 4</td><td className="py-1.5 pr-4 text-stone-500 line-through">50%</td><td className="py-1.5 font-bold text-emerald-400">20%</td></tr>
+                      <tr><td className="py-1.5 pr-4 font-bold text-amber-300">Class 5</td><td className="py-1.5 pr-4 text-stone-500 line-through">50%</td><td className="py-1.5 font-bold text-emerald-400">10%</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
               {/* PEDRAS DE PROTEÇÃO */}
               <div className="bg-black/60 p-4 rounded-xl border border-sky-500/20 space-y-3">
                 <h4 className="text-sm font-bold text-sky-400 uppercase tracking-wider">
@@ -492,9 +564,33 @@ export function CustomSystemsView({ language }: CustomSystemsViewProps) {
                   <img src="/images/miracle/items/exalted_core_7509.gif" alt="Exalted Core" className="w-8 h-8 object-contain" />
                   <p>
                     {language === 'pt'
-                      ? 'Requisitos no baú: exatamente 2 equipamentos (um Tier 0 e outro Tier 2 ou maior), 1 Convergence Crystal, Exalted Cores e Gold.'
-                      : 'Chest requirements: exactly 2 equipments (one Tier 0 and one Tier 2+), 1 Convergence Crystal, Exalted Cores, and Gold.'}
+                      ? 'Para realizar a convergência, coloque os 2 equipamentos, Exalted Cores e Gold no Exaltation Chest e use o Convergence Crystal diretamente sobre o baú (não dentro dele).'
+                      : 'To perform convergence, place both equipments, Exalted Cores, and Gold inside the Exaltation Chest and use the Convergence Crystal directly on the chest (not inside it).'}
                   </p>
+                </div>
+
+                {/* TABELA DE CUSTOS DE CONVERGÊNCIA */}
+                <div className="overflow-x-auto pt-3">
+                  <table className="w-full text-left border-collapse text-xs font-mono">
+                    <thead>
+                      <tr className="border-b border-medieval-gold/20 text-medieval-gold uppercase text-[10px]">
+                        <th className="py-2 pr-3">{language === 'pt' ? 'Classe / Transferência' : 'Class / Transfer'}</th>
+                        <th className="py-2 pr-3">{language === 'pt' ? 'Custo Anterior' : 'Previous Cost'}</th>
+                        <th className="py-2">{language === 'pt' ? 'Custo Atual (Dez/2026)' : 'Current Cost (Dec/2026)'}</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-white/5 text-stone-300">
+                      <tr><td className="py-1.5 pr-3 text-purple-300 font-bold">Class 4 • Tier 2 → 1</td><td className="py-1.5 pr-3 text-stone-500 line-through">1kk gold</td><td className="py-1.5 text-emerald-400 font-bold">250k gold</td></tr>
+                      <tr><td className="py-1.5 pr-3 text-purple-300 font-bold">Class 4 • Tier 3 → 2</td><td className="py-1.5 pr-3 text-stone-500 line-through">2kk gold, 2 cores</td><td className="py-1.5 text-emerald-400 font-bold">500k gold, 1 exalted core</td></tr>
+                      <tr><td className="py-1.5 pr-3 text-purple-300 font-bold">Class 4 • Tier 4 → 3</td><td className="py-1.5 pr-3 text-stone-500 line-through">3kk gold, 3 cores</td><td className="py-1.5 text-emerald-400 font-bold">750k gold, 1 exalted core</td></tr>
+                      <tr><td className="py-1.5 pr-3 text-amber-300 font-bold">Class 5 • Tier 2 → 1</td><td className="py-1.5 pr-3 text-stone-500 line-through">2kk gold, 2 cores</td><td className="py-1.5 text-emerald-400 font-bold">500k gold, 1 exalted core</td></tr>
+                      <tr><td className="py-1.5 pr-3 text-amber-300 font-bold">Class 5 • Tier 3 → 2</td><td className="py-1.5 pr-3 text-stone-500 line-through">4kk gold, 3 cores</td><td className="py-1.5 text-emerald-400 font-bold">1kk gold, 1 exalted core</td></tr>
+                      <tr><td className="py-1.5 pr-3 text-amber-300 font-bold">Class 5 • Tier 4 → 3</td><td className="py-1.5 pr-3 text-stone-500 line-through">6kk gold, 4 cores</td><td className="py-1.5 text-emerald-400 font-bold">2kk gold, 1 exalted core</td></tr>
+                      <tr><td className="py-1.5 pr-3 text-amber-300 font-bold">Class 5 • Tier 5 → 4</td><td className="py-1.5 pr-3 text-stone-500 line-through">8kk gold, 5 cores</td><td className="py-1.5 text-emerald-400 font-bold">4kk gold, 1 exalted core</td></tr>
+                      <tr><td className="py-1.5 pr-3 text-amber-300 font-bold">Class 5 • Tier 6 → 5</td><td className="py-1.5 pr-3 text-stone-500 line-through">15kk gold, 10 cores</td><td className="py-1.5 text-emerald-400 font-bold">8kk gold, 1 exalted core</td></tr>
+                      <tr><td className="py-1.5 pr-3 text-amber-300 font-bold">Class 5 • Tier 7 → 6</td><td className="py-1.5 pr-3 text-stone-500 line-through">30kk gold, 20 cores</td><td className="py-1.5 text-emerald-400 font-bold">16kk gold, 1 exalted core</td></tr>
+                    </tbody>
+                  </table>
                 </div>
               </div>
             </div>
@@ -507,9 +603,36 @@ export function CustomSystemsView({ language }: CustomSystemsViewProps) {
               
               <p>
                 {language === 'pt'
-                  ? 'A Transcendência potencializa os atributos já encantados no item temporariamente. Cada equipamento pode ativar no máximo 3 tipos simultâneos de transcendência entre os 6 disponíveis:'
-                  : 'Transcendence temporarily empowers already enchanted attributes on the item. Each equipment can activate at most 3 simultaneous types among the 6 available:'}
+                  ? 'A Transcendência potencializa os atributos já encantados no item por 20 horas (aumentado de 30 minutos; a duração só é consumida enquanto o item estiver equipado e o personagem fora de Protection Zone). Cada equipamento pode ativar no máximo 3 tipos simultâneos entre os 6 disponíveis:'
+                  : 'Transcendence empowers already enchanted attributes on the item for 20 hours (increased from 30 minutes; duration is only consumed while equipped outside a Protection Zone). Each item can activate up to 3 simultaneous types among the 6 available:'}
               </p>
+
+              {/* TABELA DE CUSTOS DE TRANSCENDÊNCIA */}
+              <div className="bg-black/60 p-4 rounded-xl border border-medieval-gold/20 space-y-2">
+                <h4 className="text-xs font-bold text-medieval-gold uppercase tracking-wider">
+                  {language === 'pt' ? 'Custos Reduzidos de Transcendência (Tier 1 a Tier 7)' : 'Reduced Transcendence Costs (Tier 1 to Tier 7)'}
+                </h4>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse text-xs font-mono">
+                    <thead>
+                      <tr className="border-b border-medieval-gold/20 text-medieval-gold uppercase text-[10px]">
+                        <th className="py-1.5 pr-3">Tier</th>
+                        <th className="py-1.5 pr-3">{language === 'pt' ? 'Antes' : 'Before'}</th>
+                        <th className="py-1.5">{language === 'pt' ? 'Atual (Dez/2026)' : 'Current (Dec/2026)'}</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-white/5 text-stone-300">
+                      <tr><td className="py-1.5 pr-3 font-bold text-white">Tier 1</td><td className="py-1.5 pr-3 text-stone-500 line-through">3x small minerals</td><td className="py-1.5 text-emerald-400 font-bold">1x small mineral</td></tr>
+                      <tr><td className="py-1.5 pr-3 font-bold text-white">Tier 2</td><td className="py-1.5 pr-3 text-stone-500 line-through">5x small minerals, 2x cores</td><td className="py-1.5 text-emerald-400 font-bold">2x small minerals, 1x exalted core</td></tr>
+                      <tr><td className="py-1.5 pr-3 font-bold text-white">Tier 3</td><td className="py-1.5 pr-3 text-stone-500 line-through">7x small minerals, 3x cores</td><td className="py-1.5 text-emerald-400 font-bold">3x small minerals, 1x exalted core</td></tr>
+                      <tr><td className="py-1.5 pr-3 font-bold text-white">Tier 4</td><td className="py-1.5 pr-3 text-stone-500 line-through">9x small minerals, 4x cores</td><td className="py-1.5 text-emerald-400 font-bold">4x small minerals, 1x exalted core</td></tr>
+                      <tr><td className="py-1.5 pr-3 font-bold text-white">Tier 5</td><td className="py-1.5 pr-3 text-stone-500 line-through">12x small minerals, 5x cores</td><td className="py-1.5 text-emerald-400 font-bold">5x small minerals, 1x exalted core</td></tr>
+                      <tr><td className="py-1.5 pr-3 font-bold text-white">Tier 6</td><td className="py-1.5 pr-3 text-stone-500 line-through">18x small minerals, 6x cores</td><td className="py-1.5 text-emerald-400 font-bold">6x small minerals, 1x exalted core</td></tr>
+                      <tr><td className="py-1.5 pr-3 font-bold text-white">Tier 7</td><td className="py-1.5 pr-3 text-stone-500 line-through">25x small minerals, 7x cores</td><td className="py-1.5 text-emerald-400 font-bold">7x small minerals, 1x exalted core</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                 {[
@@ -761,7 +884,7 @@ export function CustomSystemsView({ language }: CustomSystemsViewProps) {
                 <li>{language === 'pt' ? 'Os itens que você deseja vender DEVEM estar dentro da sua mochila (Backpack), nunca equipados no seu corpo.' : 'Items to sell MUST be inside your backpack, never equipped.'}</li>
                 <li>{language === 'pt' ? 'Arraste os itens da mochila para dentro da janela cinza da loja.' : 'Drag items from backpack into the shop window.'}</li>
                 <li>{language === 'pt' ? 'Selecione o item e defina o valor no campo "Price (un)" em Gold Coins e a quantidade em "Amount".' : 'Set the unit price in "Price (un)" in gold coins and quantity in "Amount".'}</li>
-                <li>{language === 'pt' ? 'Altere o nome da sua loja em "Edit Description" e note a taxa de 5% ("Fee: 5%") debitada sobre cada venda.' : 'Edit store title in "Edit Description" and note the 5% transaction fee.'}</li>
+                <li>{language === 'pt' ? 'Altere o nome da sua loja em "Edit Description" e note a taxa de 5% ("Fee: 5%", sem teto de 500 gold) debitada sobre cada venda. Furniture Kits com duração ou integridade reduzida não podem ser listados.' : 'Edit store title in "Edit Description" and note the 5% transaction fee (500 gold cap removed). Furniture Kits with lower duration or integrity than original cannot be listed.'}</li>
               </ul>
               <div className="mt-2">
                 <ZoomableImage 
