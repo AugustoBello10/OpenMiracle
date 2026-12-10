@@ -13,6 +13,192 @@ export interface PatchNote {
 
 export const PROJECT_PATCH_NOTES: PatchNote[] = [
   {
+    version: "2.0.2",
+    date: "2026-12-10",
+    title: {
+      pt: "Miracle 7.4 Patch Notes (10/12) - Fiery Stones, Shadow Crystals & Correções",
+      en: "Miracle 7.4 Patch Notes (10/12) - Fiery Stones, Shadow Crystals & Fixes"
+    },
+    changes: {
+      changed: {
+        pt: [
+          "Fiery Stones usadas em equipamentos selados agora apenas quebram o selo e não fornecem mais Pulverized Ores.",
+          "Ajustado o comportamento das Black Gems."
+        ],
+        en: [
+          "Fiery Stones used on sealed equipments now only break the seal; they no longer provide pulverized ores.",
+          "Fixed the behavior of Black Gems."
+        ]
+      },
+      added: {
+        pt: [
+          "Mensagem informativa ao tentar usar um Charm Vessel que já contém energia corrompida selada."
+        ],
+        en: [
+          "Added an informational message when attempting to use a Charm Vessel that already contains sealed corrupted energy."
+        ]
+      },
+      fixed: {
+        pt: [
+          "Corrigidos shaders em corpos de campo (slimes, fire elemental e outros) que não podiam ser looteados.",
+          "Corrigido problema em que Shadow Crystals não encantavam summons.",
+          "Corrigido problema em que Transcendence Gems não funcionavam corretamente."
+        ],
+        en: [
+          "Fixed shaders on field corpses (slimes, fire elemental) and others that could not be looted.",
+          "Fixed an issue where shadow crystals were not enchanting summons.",
+          "Fixed an issue where Transcendence Gems were not functioning correctly."
+        ]
+      }
+    }
+  },
+  {
+    version: "2.0.1",
+    date: "2026-12-09",
+    title: {
+      pt: "Miracle 7.4 Patch Notes (09/12) - Relic Box Stack 10h, Rookgaard & Reversão de Monster AI",
+      en: "Miracle 7.4 Patch Notes (09/12) - Relic Box 10h Stack, Rookgaard & Monster AI Revert"
+    },
+    changes: {
+      added: {
+        pt: [
+          "Djinn's Lamp agora acumula tempo no slot da Relic Box até o máximo de 10 horas.",
+          "Relíquias podem ser equipadas/desequipadas na Relic Box via 'use' se estiverem no inventário ou backpack.",
+          "Rookgaard: Dust Converter, Charm Vessel e Unbound Rune adicionados à NPC Lily (The Oracle/Gatekeeper bloqueia ida à Main carregando Charm Vessel).",
+          "Adicionada variante extra Tier 2 de 'Dead Tree' para evitar conflito de sprite com a árvore de 'Dead Logs'."
+        ],
+        en: [
+          "The Djinn's Lamp can now stack time for the relic slot, up to a maximum of 10 hours.",
+          "Relics can now be equipped/unequipped from the relic box by 'use', provided the relic is in the player's inventory or backpack.",
+          "Rookgaard: Added Dust Converter, Charm Vessel, and Unbound Rune to NPC Lily (Oracle/Gatekeeper blocks passage to Main Island while carrying a Charm Vessel).",
+          "Added an additional Tier 2 'Dead Tree' variant to avoid sprite overlap with the 'Dead Logs' Dead Tree."
+        ]
+      },
+      changed: {
+        pt: [
+          "REVERTIDO: As mudanças de Monster AI aplicadas no Major Update Part 1 foram revertidas.",
+          "Rookgaard: Preço do Gold Converter reduzido de 500 para 200 gold; aluguel de lands em Rookgaard reduzido em 90% (agora custa 10% do original por SQM).",
+          "Atualizada a descrição do home depot na Store sobre o novo Repair Kit."
+        ],
+        en: [
+          "REVERTED: Changes related to Monster AI applied in Major Update Part 1 have been reverted.",
+          "Rookgaard: Gold Converter price reduced from 500 to 200 gold; land rent cost reduced by 90% (now 10% of original cost per SQM).",
+          "Updated the description for home depot in store about the new repair kit."
+        ]
+      },
+      fixed: {
+        pt: [
+          "Restaurada a classificação correta de Dwarven Axe, Frozen Boots, Crystal Mace, Heavy Mace, War Bow, Djinn Blade e Demon Legs.",
+          "Corrigida dessincronização nos timers de recarga de Charms entre client e servidor.",
+          "Tempo dos slots da Relic Box não é mais consumido dentro de Protection Zone.",
+          "Corrigidos problemas com abates de Elites no Bestiary e Bosstiary.",
+          "Corrigido ID da Training Wand vendida pelo NPC Sam (wands antigas substituídas ao relogar).",
+          "Corrigido comportamento de teleports afetados por tiles adjacentes (agora igual ao 7.4 vanilla)."
+        ],
+        en: [
+          "Fixed class attributes for Dwarven Axe, Frozen Boots, Crystal Mace, Heavy Mace, War Bow, Djinn Blade, and Demon Legs.",
+          "Fixed a bug where charm charge timers desynchronized between client and server.",
+          "Relic slot time is no longer consumed while in a protection zone.",
+          "Fixed issues with Elite kills in Bestiary and Bosstiary.",
+          "Corrected item ID for the Training Wand sold by NPC Sam (old wands replaced on relog).",
+          "Fixed teleports affected by adjacent tiles (restored 7.4 vanilla behavior)."
+        ]
+      }
+    }
+  },
+  {
+    version: "2.0.0",
+    date: "2026-12-08",
+    title: {
+      pt: "Miracle 7.4 Major Update - Part 1: Relic Box 8 Slots, Exaltation Forge, Bestiary Corrupted, Bosstiary, Charms, Alchemy & Client 2FA",
+      en: "Miracle 7.4 Major Update - Part 1: 8-Slot Relic Box, Exaltation Forge, Corrupted Bestiary, Bosstiary, Charms, Alchemy & Client 2FA"
+    },
+    changes: {
+      added: {
+        pt: [
+          "Client: Autenticação 2FA no login do client, apelidos (alias) para contas favoritas e exibição de electrify, bleed, poison e freeze na janela de combat stats.",
+          "Bestiary: Nova variante de criatura Corrupted (após completar Bestiary) + Charm Vessel (NPC Alexander) com 11 níveis de energia (Class 0 Tiny 0-1 até Class 10 Ultimate 9-10 Charm Points).",
+          "Bosstiary: Progressão de bosses com Boss Points (cooldown 24h por variante) e variantes Elite de bosses.",
+          "Charms: 21 novos Charms (Fortitude, Ember Guard, Venom Seal, Static Void, Icebound, Soulkeeper, Challenge, Mind Break, Ressonance, Overcharge, Precision, Momentum, Scavenge, Preservation, Loot, Wisdom, Primal Call, Spark/Lightning/Infernal/Corruption Draw).",
+          "Relic Box: Djinn's Lamp (100 gp em Gabel/Malor pós Djinn War, 10 cargas, 300 gp = 1h por slot) e expansão para 8 slots com estados Locked/Disabled/Awakened.",
+          "Attribution: Drops com atributos agora vêm selados (borda vermelha) exigindo Unbound Rune (5 cargas, NPC Alexander) com consumo igual à classe do item.",
+          "Alchemy: Rune Crucible (drop de Elite, 100% de chance de dobrar cargas nas 28 runas oficiais), Intense e Concentrated Pure Energy (NPC Alexander), Shadow Crystal (drop de Corrupted) e Mystic Bag selada (3 cargas Unbound Rune -> container de 8 slots com integridade).",
+          "Boss Room: Novo boss Nefaris spawnando junto com Zoralurk; Demonic Essence adicionada ao loot do Demon.",
+          "Geral: Repair Kits em NPCs de ferramentas (substitui Hammer no reparo de depots), Redemption Seal no Refund System, Christmas Trees/Bundles e NPC Ayla comprando Empty Vials."
+        ],
+        en: [
+          "Client: 2FA on game login, saved account aliases, and electrify/bleed/poison/freeze displayed in combat stats window.",
+          "Bestiary: New Corrupted creature variant (after completing Bestiary) + Charm Vessel (NPC Alexander) across 11 energy tiers (Class 0 Tiny 0-1 to Class 10 Ultimate 9-10 Charm Points).",
+          "Bosstiary: Boss progression granting Boss Points (24h cooldown per variant) and Elite boss variants.",
+          "Charms: 21 new Charms added (Fortitude, Ember Guard, Venom Seal, Static Void, Icebound, Soulkeeper, Challenge, Mind Break, Ressonance, Overcharge, Precision, Momentum, Scavenge, Preservation, Loot, Wisdom, Primal Call, Spark/Lightning/Infernal/Corruption Draw).",
+          "Relic Box: Djinn's Lamp (100 gp from Gabel/Malor after Djinn War, 10 charges, 300 gp = 1h per slot) and expansion to 8 slots (Locked/Disabled/Awakened).",
+          "Attribution: Monster-dropped attributed gear now arrives sealed (red frame), requiring Unbound Rune (5 charges, NPC Alexander) consuming charges equal to item class.",
+          "Alchemy: Rune Crucible (Elite loot, 100% chance to double charges across 28 official runes), Intense & Concentrated Pure Energy (NPC Alexander), Shadow Crystal (Corrupted loot), and sealed Mystic Bag (3 Unbound Rune charges -> 8-slot container with integrity).",
+          "Boss Room: New boss Nefaris spawns alongside Zoralurk; Demonic Essence added to Demon loot.",
+          "General: Repair Kits at tool NPCs (replaces Hammer for depot repair), Redemption Seal in Refund System, Christmas Trees/Bundles, and NPC Ayla buys Empty Vials."
+        ]
+      },
+      changed: {
+        pt: [
+          "Exaltation Forge: Downgrade de Fusão reduzido (Cl.2 40%, Cl.3 30%, Cl.4 20%, Cl.5 10%); Transcendence 30min -> 20h equipada fora de PZ com custos T1-T7 reduzidos; Convergence com custos reduzidos (Cl.4 e Cl.5) usando Convergence Crystal direto no Exaltation Chest; Dust Converter 1000 -> 500 gp; Slivers para Exalted Core 10 -> 5 (e via Dust Converter); Exaltation Chest movido da Store para NPC A Sweaty Cyclops; Crystal Reagents e Gems em NPCs de joias; Shiny/Prismatic Stones direto nos cristais sem craft.",
+          "Relic Box & Relíquias: Sage/Marksman/Guardian Gems +2 -> +3 skill e 30min -> 60min; Spiritualist Gem 30min -> 60min; Ancestral Spirit Ring ML 1 -> 3 e mana regen 1/36s -> 1/18s; Bless Tome volta a ser relíquia (0.5x consumo, 25k -> 10k); Radiance Lamp 0.25x consumo; Golden Cheese -5s respawn; Nightmare Horn apenas Rare/Very Rare.",
+          "Arcane Guardian Bless: Novo custo Level² (teto 200 gp x Level); duração consumida apenas fora de PZ com >=1 item com atributos equipado.",
+          "Charms Rework: Upgrades com Charm/Boss Points; fim do custo de assign/remove; custo único de recarga sem multiplicar por level; aplicáveis a bosses; 5 categorias com limites por criatura (1 Off / 1 Def / 1 Sup / 2 Attr / 4 Pass); Charm Breaker -> Charm Restore e slots movidos da Store para Temple NPCs ('charm', 'restore', 'slot').",
+          "Attribution: Encantamento permitido com item equipado; fórmula de sucesso reformulada; Arcane Orb 1000 -> 1500 gp.",
+          "Enchantment Crystals: Chance fixa 30% (3% Training Spears) sem influência de Alchemy Skill; na falha só a arma quebra (cristal preservado); summons 100% por 1h.",
+          "Training Weapons: Training Rods unificadas em Training Wands (5 atk regular, 20 atk Spark/Lightning/Inferno com +1 mana por blood hit, dano baseado em ML); cargas Shadow ajustadas (Melee/Spear 14.400, Shield 28.800, Wand 10.800).",
+          "Alchemy (Gold Converter): Sucesso 10% -> 100%, preço 500 -> 200 gp, peso 10oz -> 5oz, 20 cargas, 60s entre skill tries.",
+          "Crafting: Onyx consumida no craft de Mystic Runes em sucesso ou falha; Onyx Fragments exclusivos para Onyx Arrows.",
+          "Mining: Fragilidade das picaretas invertida — Pick 1.8%, Modified 1.4%, Advanced 1.0%, Enhanced 0.6%, Golden 0.2%.",
+          "Bosses & Monstros: Zoralurk sem limite diário, sacrifício Demon's Heart, +~45% HP/exp/loot e leve buff Warlord Sword; Infernalist +~35% loot comum/incomum; Khazdrak leve buff Great Axe/raros.",
+          "Nota Histórica: Mudanças de Monster AI deste update foram revertidas em 09/12; Fiery Stone em itens selados ajustada em 10/12 para não gerar Pulverized Ores."
+        ],
+        en: [
+          "Exaltation Forge: Fusion downgrade reduced (Cl.2 40%, Cl.3 30%, Cl.4 20%, Cl.5 10%); Transcendence 30min -> 20h equipped outside PZ with reduced T1-T7 costs; Convergence costs reduced (Cl.4 & Cl.5) using Convergence Crystal directly on Exaltation Chest; Dust Converter 1000 -> 500 gp; Slivers for Exalted Core 10 -> 5 (also via Dust Converter); Exaltation Chest moved from Store to NPC A Sweaty Cyclops; Crystal Reagents & Gems at jewelry NPCs; Shiny/Prismatic Stones used directly without crafting.",
+          "Relic Box & Relics: Sage/Marksman/Guardian Gems +2 -> +3 skill & 30min -> 60min; Spiritualist Gem 30min -> 60min; Ancestral Spirit Ring ML 1 -> 3 & mana regen 1/36s -> 1/18s; Bless Tome is a relic again (0.5x drain, 25k -> 10k); Radiance Lamp 0.25x drain; Golden Cheese -5s respawn; Nightmare Horn Rare/Very Rare only.",
+          "Arcane Guardian Bless: New cost Level² (capped at 200 gp x Level); duration consumed only outside PZ with >=1 attributed item equipped.",
+          "Charms Rework: Upgrades with Charm/Boss Points; assign/remove fees removed; single charging cost no longer multiplied by level; assignable to bosses; 5 categories with per-creature limits (1 Off / 1 Def / 1 Sup / 2 Attr / 4 Pass); Charm Breaker -> Charm Restore & slots moved from Store to Temple NPCs ('charm', 'restore', 'slot').",
+          "Attribution: Items can now be enchanted while equipped; enchantment success formula reworked; Arcane Orb 1000 -> 1500 gp.",
+          "Enchantment Crystals: Standardized 30% chance (3% Training Spears), no longer affected by Alchemy Skill; on failure only weapon breaks (crystal preserved); summons 100% for 1h.",
+          "Training Weapons: Training Rods unified into Training Wands (5 atk regular, 20 atk Spark/Lightning/Inferno with +1 mana per blood hit, ML-based damage); Shadow charges adjusted (Melee/Spear 14,400, Shield 28,800, Wand 10,800).",
+          "Alchemy (Gold Converter): Success 10% -> 100%, price 500 -> 200 gp, weight 10oz -> 5oz, 20 charges, 60s between skill tries.",
+          "Crafting: Onyx used in Mystic Runes is now consumed on both success and failure; Onyx Fragments exclusively for Onyx Arrows.",
+          "Mining: Pickaxe break rates rebalanced — Pick 1.8%, Modified 1.4%, Advanced 1.0%, Enhanced 0.6%, Golden 0.2%.",
+          "Bosses & Monsters: Zoralurk daily limit removed, Demon's Heart sacrifice, +~45% HP/exp/loot & slight Warlord Sword buff; Infernalist +~35% common/uncommon loot; Khazdrak slight Great Axe/rare buff.",
+          "Historical Note: Monster AI changes from this update were reverted on 09/12; Fiery Stone on sealed items was adjusted on 10/12 to no longer grant Pulverized Ores."
+        ]
+      },
+      removed: {
+        pt: [
+          "Crafting: Receita de fabricar Onyx removida (Onyx não pode mais ser craftada).",
+          "Training Rods removidas após unificação em Training Wands.",
+          "Private Shop: Removido o teto de 500 gold na taxa de 5%.",
+          "Loots removidos: Warlord Sword removida de Morgrothar; Evil Crossbow removida de Infernalist; Great Axe removida de Dwarf Tyrant.",
+          "Store: Exaltation Chest, Counters, Charm Restore e Charm Expansion Scrolls removidos da Store e movidos para NPCs in-game."
+        ],
+        en: [
+          "Crafting: Onyx crafting recipe removed (Onyx can no longer be crafted).",
+          "Training Rods removed after unification into Training Wands.",
+          "Private Shop: Removed the 500 gold fee cap on the 5% fee.",
+          "Loot removals: Warlord Sword removed from Morgrothar; Evil Crossbow removed from Infernalist; Great Axe removed from Dwarf Tyrant.",
+          "Store: Exaltation Chest, Counters, Charm Restore, and Charm Expansion Scrolls removed from Store and moved to in-game NPCs."
+        ]
+      },
+      fixed: {
+        pt: [
+          "Client: Otimização massiva do pathfinding (CPU de 5-10% para 1-2%), alcance quase ilimitado, correção do bug das cadeiras, passo para trás em diagonal, walk de-sync após dispel paralyze, bloqueio ao relogar rápido e elevação de itens.",
+          "Mapa: Bugs gerais corrigidos, entrada do Ice Colossus reformulada, salas de Morgrothar e Zoralurk ajustadas e tiles de Nivandria redesenhados.",
+          "Casas, Terrenos e Geral: Construções enviadas ao depot ao sair de land, portas e escadas em lands corrigidas, Ice Cubes bloqueando caminho, Campfires não substituídos por fields, Broken Bell corrigida, Hide (utana res) corrigida e Critical Hit no Server Log."
+        ],
+        en: [
+          "Client: Major pathfinding optimization (CPU 5-10% -> 1-2%), near-unlimited range, chairs bug fix, diagonal step-back fix, walk de-sync after dispel paralyze, quick relog login block, and item elevation rendering.",
+          "Map: General map fixes, reworked Ice Colossus entrance, adjusted Morgrothar & Zoralurk boss rooms, redesigned Nivandria ground tiles.",
+          "Houses, Lands & General: Land constructions sent to depot when leaving, doors/stairs on lands fixed, Ice Cubes block paths, Campfires not replaced by fields, Broken Bell fixed, Hide (utana res) fixed, and Critical Hit shown in Server Log."
+        ]
+      }
+    }
+  },
+  {
     version: "1.7.0",
     date: "2026-08-03",
     title: { pt: "Miracle 7.4 Update - Sistema de Fundição, Novas Picaretas & Balanceamento de Crafting", en: "Miracle 7.4 Update - Smelting System, New Picks & Crafting Rebalance" },

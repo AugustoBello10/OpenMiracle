@@ -88,10 +88,10 @@ Nenhum dado abaixo foi ou será inventado:
 ## 4. Checklist de Execução por Bloco
 
 - [x] **Bloco 0:** Branch de segurança + documentação datada + atualização de `MIRACLE_GAME_KNOWLEDGE.md`
-- [ ] **Bloco 1:** Blessings & Arcane Guardian (`formulas.ts`, `ArcaneGuardianCalculator.tsx`, `BlessCalculator.tsx`)
-- [ ] **Bloco 2:** Mining, Crafting & Alchemy (`MiningCalculator.tsx`, `CraftingCalculator.tsx`, `wikiData.ts`, `alchemy.ts`, `AlchemyCalculator.tsx`, `ProfessionsGuideView.tsx`)
-- [ ] **Bloco 3:** Relic Box 8 slots & Build Maker (`build.ts`, `buildItems.ts`, `BuildMaker/*`, `CustomSystemsView.tsx`)
-- [ ] **Bloco 4:** Training Weapons & Skill Calculator (`formulas.ts`, `items.json`, `SkillCalculator.tsx`, `CustomSystemsView.tsx`)
-- [ ] **Bloco 5:** Exaltation Forge & Attribution (`CustomSystemsView.tsx`, `App.tsx`)
-- [ ] **Bloco 6:** Bestiary Corrupted, Bosstiary, Charms & Criaturas/Loot (`CustomSystemsView.tsx`, `CyclopediaView.tsx`, `bestiaryDb.ts`, `creatures.json`, `lootDb.ts`)
-- [ ] **Bloco 7:** Patch Notes (`patchNotes.ts`), Proteções (`validate_items_integrity.cjs`), Lint, Build & Validação Visual
+- [x] **Bloco 1:** Blessings & Arcane Guardian (`formulas.ts`, `ArcaneGuardianCalculator.tsx`, `BlessCalculator.tsx`)
+- [x] **Bloco 2:** Mining, Crafting & Alchemy (`MiningCalculator.tsx`, `CraftingCalculator.tsx`, `wikiData.ts`, `alchemy.ts`, `AlchemyCalculator.tsx`, `ProfessionsGuideView.tsx`, `translations.ts`)
+- [x] **Bloco 3:** Relic Box 8 slots & Build Maker (`build.ts`, `buildImporter.ts`, `BuildMakerView.tsx`, `buildItems.ts`, `CustomSystemsView.tsx`)
+- [x] **Bloco 4:** Training Weapons & Skill Calculator (`formulas.ts`, `items.json`, `ItemsWikiView.tsx`, `CustomSystemsView.tsx`)
+- [x] **Bloco 5:** Exaltation Forge, Attribution & Player Shop (`CustomSystemsView.tsx`, `App.tsx`)
+- [x] **Bloco 6:** Bestiary Corrupted, Bosstiary, Charms & Ajustes de Bosses/Loot (`CustomSystemsView.tsx`)
+- [x] **Bloco 7:** Patch Notes (`patchNotes.ts`), Proteções (`validate_items_integrity.cjs`), Build & Validação Visual

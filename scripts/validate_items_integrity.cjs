@@ -1,16 +1,21 @@
 /**
  * Automated Data Integrity & Regression Guard for Miracle 7.4 Wiki Tools
- * Validates items.json, wikiData.ts, and buildItems.ts against official game rules.
+ * Validates items.json, wikiData.ts, buildItems.ts, and types/build.ts against official game rules (Updated 2026-12-10).
  */
 const fs = require('fs');
 const path = require('path');
 
 const itemsPath = path.resolve(__dirname, '../src/data/miracle/items.json');
+const wikiDataPath = path.resolve(__dirname, '../src/data/wikiData.ts');
+const buildTypesPath = path.resolve(__dirname, '../src/types/build.ts');
+
 const items = JSON.parse(fs.readFileSync(itemsPath, 'utf8'));
+const wikiDataContent = fs.readFileSync(wikiDataPath, 'utf8');
+const buildTypesContent = fs.readFileSync(buildTypesPath, 'utf8');
 
 let errors = [];
 
-// Rule 1: Non-weapons must NOT have hands or attack
+// Rule 1: Non-weapons must NOT have hands
 const nonWeaponCats = ['helmets', 'armors', 'legs', 'boots', 'shields', 'quivers', 'amulets', 'rings', 'foods', 'containers', 'tools', 'valuables', 'fluids'];
 items.forEach(item => {
   if (nonWeaponCats.includes(item.category)) {
@@ -61,13 +66,48 @@ items.forEach(item => {
   }
 });
 
-console.log(`[Integrity Check] Checked ${items.length} items.`);
+// Rule 6 (Major Update Part 1): No Training Rods left in items.json (unified into Training Wands)
+items.forEach(item => {
+  if (item.category === 'training' && item.name.toLowerCase().includes('training rod')) {
+    errors.push(`[Training Unification Error] Found obsolete "${item.name}" in items.json. Training Rods were unified into Training Wands.`);
+  }
+});
+
+// Rule 7 (Major Update Part 1): Training weapons must NOT store charges inside weight (> 500 oz)
+items.forEach(item => {
+  if (item.category === 'training' && item.weight && item.weight > 500) {
+    errors.push(`[Training Weight Error] "${item.name}" has weight=${item.weight}. Charges must be stored in "charges", not "weight".`);
+  }
+});
+
+// Rule 8: Cross-check ATTRIBUTE_DATA in wikiData.ts against items.json
+const itemsMap = new Map();
+items.forEach(i => itemsMap.set(i.name.toLowerCase().trim(), i));
+const attrDataMatch = wikiDataContent.match(/export const ATTRIBUTE_DATA[\s\S]*?\n\};\n/);
+if (attrDataMatch) {
+  const namesInWiki = [...attrDataMatch[0].matchAll(/"name":\s*"([^"]+)"/g)].map(m => m[1]);
+  namesInWiki.forEach(name => {
+    const found = itemsMap.get(name.toLowerCase().trim());
+    if (!found) {
+      errors.push(`[Cross-Check Error] ATTRIBUTE_DATA item "${name}" does not exist in items.json.`);
+    } else if (!found.attributes || found.attributes.length === 0) {
+      errors.push(`[Cross-Check Error] ATTRIBUTE_DATA item "${name}" has no attributes in items.json (non-attributed item leaked into calculator).`);
+    }
+  });
+}
+
+// Rule 9 (Major Update Part 1): Relic Box must have 8 slots in src/types/build.ts
+if (!buildTypesContent.includes("'relic-7'") || !buildTypesContent.includes("'relic-8'")) {
+  errors.push(`[Relic Box Error] src/types/build.ts is missing 'relic-7' or 'relic-8' (Relic Box supports 8 slots).`);
+}
+
+console.log(`[Integrity Check] Checked ${items.length} items + cross-checks (wikiData.ts & types/build.ts).`);
 if (errors.length > 0) {
   console.error(`[Integrity Check FAILED] Found ${errors.length} violations:`);
-  errors.slice(0, 15).forEach(e => console.error(' - ' + e));
-  if (errors.length > 15) console.error(` ... and ${errors.length - 15} more.`);
+  errors.slice(0, 20).forEach(e => console.error(' - ' + e));
+  if (errors.length > 20) console.error(` ... and ${errors.length - 20} more.`);
   process.exit(1);
 } else {
-  console.log('[Integrity Check PASSED] 100% compliant with Miracle 7.4 rules!');
+  console.log('[Integrity Check PASSED] 100% compliant with Miracle 7.4 rules (Updated 2026-12-10)!');
   process.exit(0);
 }
