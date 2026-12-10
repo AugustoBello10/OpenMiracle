@@ -1011,8 +1011,14 @@ export default function App() {
   // Estados para Calculadora de Atributos
   const [attrCategory, setAttrCategory] = useState<string>("Helmets");
   const [attrItemName, setAttrItemName] = useState<string>(ATTRIBUTE_DATA["Helmets"][0].name);
+  const [existingAttrs, setExistingAttrs] = useState<string[]>([]);
   const [isAttrDropdownOpen, setIsAttrDropdownOpen] = useState(false);
   const attrDropdownRef = useRef<HTMLDivElement>(null);
+
+  // Limpa atributos marcados como já existentes ao trocar de categoria ou item
+  useEffect(() => {
+    setExistingAttrs([]);
+  }, [attrCategory, attrItemName]);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -1024,32 +1030,46 @@ export default function App() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  // Lógica de Cálculo de Atributos
+  // Lógica de Cálculo de Atributos (Major Update Part 1 — confirmada em 10/12/2026)
+  // Sucesso ocorre sempre que ao menos 1 atributo disponível tiver nível elegível na rolagem:
+  // P_sucesso(base) = max(Tier 1 entre atributos disponíveis); Grand Arcane Orb = base * 1.5
   const attrResult = useMemo(() => {
     const item = ATTRIBUTE_DATA[attrCategory]?.find(i => i.name === attrItemName);
-    if (!item) return { base: 0, grand: 0 };
+    if (!item) return { base: 0, grand: 0, oldBase: 0, oldGrand: 0, isFull: false, remainingCount: 0 };
 
-    let totalSum = 0;
-    let totalLevels = 0;
+    const remainingAttrs = item.attributes.filter(a => !existingAttrs.includes(a));
+    const isFull = existingAttrs.length >= item.class || remainingAttrs.length === 0;
 
-    item.attributes.forEach(attr => {
+    let maxTier1 = 0;
+    let oldSum = 0;
+    let oldLevels = 0;
+
+    remainingAttrs.forEach(attr => {
       const chances = ATTRIBUTE_CHANCES[attr];
-      if (chances) {
-        // Pega os níveis baseados na classe do item, respeitando o limite do atributo
+      if (chances && chances.length > 0) {
+        if (chances[0] > maxTier1) {
+          maxTier1 = chances[0];
+        }
         const levelsToTake = Math.min(item.class, chances.length);
         for (let i = 0; i < levelsToTake; i++) {
-          totalSum += chances[i];
-          totalLevels++;
+          oldSum += chances[i];
+          oldLevels++;
         }
       }
     });
 
-    const base = totalLevels > 0 ? totalSum / totalLevels : 0;
+    const base = isFull ? 0 : maxTier1;
+    const oldBase = (!isFull && oldLevels > 0) ? oldSum / oldLevels : 0;
+
     return {
       base: Number(base.toFixed(2)),
-      grand: Number((base * 1.5).toFixed(2))
+      grand: Number((base * 1.5).toFixed(2)),
+      oldBase: Number(oldBase.toFixed(2)),
+      oldGrand: Number((oldBase * 1.5).toFixed(2)),
+      isFull,
+      remainingCount: remainingAttrs.length
     };
-  }, [attrCategory, attrItemName]);
+  }, [attrCategory, attrItemName, existingAttrs]);
 
   const tabs = [
     { id: 'home', label: t('home'), icon: null },
@@ -2227,65 +2247,155 @@ export default function App() {
                                </div>
                              </div>
 
-                            {/* Atributos Permitidos */}
-                            <div className="bg-black/40 p-4 rounded border border-medieval-gold/20">
-                              <p className="text-xs uppercase text-medieval-gold/60 font-bold tracking-tighter mb-3">
-                                {t('allowedAttributes')}:
-                              </p>
-                              <div className="flex flex-wrap gap-2">
-                                {ATTRIBUTE_DATA[attrCategory]?.find(i => i.name === attrItemName)?.attributes.map(attr => (
-                                  <span key={attr} className="px-2 py-1 bg-medieval-gold/10 border border-medieval-gold/30 rounded text-[10px] text-medieval-gold font-bold uppercase">
-                                    {attr}
-                                  </span>
-                                ))}
-                              </div>
-                            </div>
+                            {/* Atributos Permitidos (Interativo: clique para marcar atributos já presentes no item) */}
+                            {(() => {
+                              const currentAttrItem = ATTRIBUTE_DATA[attrCategory]?.find(i => i.name === attrItemName);
+                              const maxSlots = currentAttrItem?.class || 0;
+                              const toggleExistingAttr = (attr: string) => {
+                                setExistingAttrs(prev => {
+                                  if (prev.includes(attr)) return prev.filter(a => a !== attr);
+                                  if (prev.length >= maxSlots) return prev;
+                                  return [...prev, attr];
+                                });
+                              };
+                              return (
+                                <div className="bg-black/40 p-4 rounded border border-medieval-gold/20 space-y-3">
+                                  <div className="flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                      <p className="text-xs uppercase text-medieval-gold/80 font-bold tracking-tighter">
+                                        {t('allowedAttributes')} ({language === 'pt' ? `Slots ocupados: ${existingAttrs.length}/${maxSlots}` : `Occupied slots: ${existingAttrs.length}/${maxSlots}`})
+                                      </p>
+                                      <p className="text-[10px] text-stone-400 font-mono mt-0.5">
+                                        {language === 'pt'
+                                          ? 'Clique nos atributos que seu item JÁ possui para calcular a chance exata do próximo encantamento.'
+                                          : 'Click attributes your item ALREADY has to calculate the exact chance for the next enchantment.'}
+                                      </p>
+                                    </div>
+                                    {existingAttrs.length > 0 && (
+                                      <button
+                                        type="button"
+                                        onClick={() => setExistingAttrs([])}
+                                        className="text-[10px] font-mono font-bold uppercase px-2.5 py-1 rounded border border-medieval-gold/30 text-medieval-gold hover:bg-medieval-gold/10 cursor-pointer"
+                                      >
+                                        {language === 'pt' ? 'Limpar' : 'Clear'}
+                                      </button>
+                                    )}
+                                  </div>
+                                  <div className="flex flex-wrap gap-2">
+                                    {currentAttrItem?.attributes.map(attr => {
+                                      const isOccupied = existingAttrs.includes(attr);
+                                      const tier1Chance = ATTRIBUTE_CHANCES[attr]?.[0] ?? 0;
+                                      const isLimitReached = !isOccupied && existingAttrs.length >= maxSlots;
+                                      return (
+                                        <button
+                                          key={attr}
+                                          type="button"
+                                          disabled={isLimitReached}
+                                          onClick={() => toggleExistingAttr(attr)}
+                                          className={`px-2.5 py-1 rounded text-[10px] font-bold uppercase font-mono transition-all border cursor-pointer flex items-center gap-1.5 ${
+                                            isOccupied
+                                              ? 'bg-zinc-900/80 border-zinc-700 text-stone-500 line-through'
+                                              : isLimitReached
+                                                ? 'bg-black/30 border-white/10 text-stone-600 cursor-not-allowed'
+                                                : 'bg-medieval-gold/10 border-medieval-gold/30 text-medieval-gold hover:bg-medieval-gold/20 hover:border-medieval-gold'
+                                          }`}
+                                        >
+                                          <span>{attr}</span>
+                                          <span className={`text-[9px] px-1 rounded ${
+                                            isOccupied
+                                              ? 'bg-zinc-800 text-stone-500'
+                                              : tier1Chance >= 10
+                                                ? 'bg-emerald-950/70 text-emerald-300'
+                                                : tier1Chance >= 8
+                                                  ? 'bg-sky-950/70 text-sky-300'
+                                                  : 'bg-purple-950/70 text-purple-300'
+                                          }`}>
+                                            {tier1Chance}%
+                                          </span>
+                                        </button>
+                                      );
+                                    })}
+                                  </div>
+                                </div>
+                              );
+                            })()}
 
                             {/* Resultados de Atributos */}
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-medieval-gold/20">
-                              <div className="text-center p-4 bg-black/40 rounded border border-medieval-gold/10">
-                                <p className="text-medieval-gold/60 uppercase text-[10px] font-bold tracking-widest mb-1">Normal Orb</p>
-                                <div className="text-4xl font-black text-medieval-gold">{attrResult.base}%</div>
+                              <div className="text-center p-4 bg-black/40 rounded border border-medieval-gold/10 space-y-1">
+                                <p className="text-medieval-gold/60 uppercase text-[10px] font-bold tracking-widest">
+                                  Normal Arcane Orb (1.500 gp)
+                                </p>
+                                <div className="text-4xl font-black text-medieval-gold">
+                                  {attrResult.base}%
+                                </div>
+                                {!attrResult.isFull && attrResult.oldBase > 0 && (
+                                  <p className="text-[10px] font-mono text-stone-400">
+                                    {language === 'pt' ? 'Antes (média antiga):' : 'Before (old average):'}{' '}
+                                    <span className="line-through text-stone-500">{attrResult.oldBase}%</span>
+                                  </p>
+                                )}
                               </div>
-                              <div className="text-center p-4 bg-medieval-gold/5 rounded border border-medieval-gold/30">
-                                <p className="text-medieval-gold uppercase text-[10px] font-bold tracking-widest mb-1">Grand Arcane Orb</p>
-                                <div className="text-4xl font-black text-medieval-gold shadow-medieval-gold">{attrResult.grand}%</div>
+                              <div className="text-center p-4 bg-medieval-gold/5 rounded border border-medieval-gold/30 space-y-1">
+                                <p className="text-medieval-gold uppercase text-[10px] font-bold tracking-widest">
+                                  Grand Arcane Orb (+50%)
+                                </p>
+                                <div className="text-4xl font-black text-medieval-gold shadow-medieval-gold">
+                                  {attrResult.grand}%
+                                </div>
+                                {!attrResult.isFull && attrResult.oldGrand > 0 && (
+                                  <p className="text-[10px] font-mono text-emerald-300/80">
+                                    {language === 'pt' ? 'Antes (média antiga):' : 'Before (old average):'}{' '}
+                                    <span className="line-through text-stone-500">{attrResult.oldGrand}%</span>
+                                  </p>
+                                )}
                               </div>
                             </div>
+                            {attrResult.isFull && (
+                              <p className="text-center text-xs font-mono text-amber-300">
+                                {language === 'pt'
+                                  ? 'Este item atingiu o limite máximo de atributos para a sua classe.'
+                                  : 'This item has reached the maximum attribute slots for its class.'}
+                              </p>
+                            )}
 
                           </div>
                         </div>
                         
-                        <div className="mt-8 max-w-3xl mx-auto space-y-4">
-                          <div className="p-4 bg-amber-950/35 border border-amber-500/40 rounded-xl text-left space-y-2">
-                            <h3 className="text-amber-300 font-black uppercase text-xs tracking-widest">
-                              {language === 'pt'
-                                ? 'Aviso — Fórmula Reformulada (Major Update Dez/2026)'
-                                : 'Notice — Reworked Formula (Dec/2026 Major Update)'}
-                            </h3>
-                            <p className="text-xs text-stone-300 leading-relaxed">
-                              {language === 'pt'
-                                ? 'No Major Update Part 1, a fórmula de encantamento foi reformulada: o encantamento agora tem sucesso sempre que ao menos um atributo possuir um nível elegível na rolagem (eliminando a penalidade da antiga média). Os valores percentuais exibidos acima servem apenas como referência histórica até a publicação oficial dos novos coeficientes na wiki do Miracle. Além disso: Arcane Orb passou de 1.000 para 1.500 gp, itens podem ser encantados equipados e drops com atributos vêm selados (Unbound Rune).'
-                                : 'In Major Update Part 1, the enchantment formula was reworked: enchantment now succeeds whenever at least one attribute has an eligible level based on the roll (removing the old average penalty). Percentages shown above remain as pre-update reference until official coefficients are published on the Miracle wiki. Also note: Arcane Orb price increased from 1,000 to 1,500 gp, items can be enchanted while equipped, and attributed drops arrive sealed (Unbound Rune).'}
-                            </p>
-                          </div>
-
+                        <div className="mt-8 max-w-3xl mx-auto">
                           <div className="medieval-card p-6 space-y-4">
                             <h3 className="text-medieval-gold font-black uppercase text-sm tracking-widest">
-                              {t('understandFormula')}
+                              {language === 'pt'
+                                ? 'Nova Fórmula de Encantamento (Update Dez/2026)'
+                                : 'New Enchantment Formula (Dec/2026 Update)'}
                             </h3>
-                            <div className="space-y-3 text-xs text-medieval-text/70 leading-relaxed font-mono">
-                              <p>1. {t('formulaStep1')}</p>
-                              <p>2. {t('formulaStep2')}</p>
-                              <p>3. {t('formulaStep3')}</p>
-                              <p>4. {t('formulaStep4')}</p>
+                            <div className="space-y-2.5 text-xs text-medieval-text/80 leading-relaxed font-mono">
+                              {language === 'pt' ? (
+                                <>
+                                  <p>1. Ao tentar encantar, o servidor realiza uma rolagem e verifica todos os atributos ainda disponíveis no item.</p>
+                                  <p>2. O encantamento agora tem <span className="text-emerald-400 font-bold">sucesso sempre que ao menos um atributo possuir um nível elegível</span> na rolagem — eliminando a penalidade da antiga média causada pelos tiers raros (T4/T5).</p>
+                                  <p>3. Por isso, a chance real de sucesso equivale ao <span className="text-amber-300 font-bold">maior percentual de Nível 1</span> entre os atributos ainda disponíveis no item (10%, 8% ou 6%), mantendo os percentuais base originais e o bônus de <span className="text-medieval-gold font-bold">+50% (1.5x)</span> do Grand Arcane Orb.</p>
+                                  <p>4. Se seu item já ocupou todos os atributos de 10% (ex: Attack/Defense/Armor), a chance do próximo encantamento passa a ser guiada pelo maior Nível 1 restante (8% ou 6%) — clique nos atributos acima para simular.</p>
+                                </>
+                              ) : (
+                                <>
+                                  <p>1. When enchanting, the server performs a roll and checks all attributes still available on the item.</p>
+                                  <p>2. Enchantment now <span className="text-emerald-400 font-bold">succeeds whenever at least one attribute has an eligible level</span> based on the roll — removing the old average penalty caused by rarer tiers (T4/T5).</p>
+                                  <p>3. Therefore, actual success chance equals the <span className="text-amber-300 font-bold">highest Tier 1 percentage</span> among remaining available attributes (10%, 8%, or 6%), keeping original base rates and the <span className="text-medieval-gold font-bold">+50% (1.5x)</span> Grand Arcane Orb multiplier.</p>
+                                  <p>4. If your item already rolled all 10% attributes (e.g., Attack/Defense/Armor), the next roll follows the highest remaining Tier 1 (8% or 6%) — click attributes above to simulate.</p>
+                                </>
+                              )}
                             </div>
-                            <div className="mt-4 p-4 bg-medieval-red/10 border border-medieval-red/20 rounded-lg flex items-start gap-3">
-                              <AlertTriangle className="w-5 h-5 text-medieval-red shrink-0 mt-0.5" />
-                              <p className="text-[10px] text-medieval-text/60 italic uppercase tracking-tighter">
+                            <div className="mt-4 p-4 bg-black/50 border border-medieval-gold/20 rounded-lg text-[11px] text-stone-300 font-mono space-y-1">
+                              <p>
                                 {language === 'pt'
-                                  ? 'Atenção: Atributos com menos níveis que a classe do item (ex: ML) usam apenas seus níveis disponíveis no cálculo.'
-                                  : 'Note: Attributes with fewer tiers than the item class (e.g., ML) only use their available tiers in the calculation.'}
+                                  ? '• Arcane Orb: 1.500 gp no NPC Alexander (Edron). Itens agora podem ser encantados diretamente equipados.'
+                                  : '• Arcane Orb: 1,500 gp at NPC Alexander (Edron). Items can now be enchanted while equipped.'}
+                              </p>
+                              <p>
+                                {language === 'pt'
+                                  ? '• Drops Selados (borda vermelha): exigem Unbound Rune (cargas = classe do item). Fiery Stone apenas quebra o selo.'
+                                  : '• Sealed Drops (red frame): require Unbound Rune (charges = item class). Fiery Stone only breaks the seal.'}
                               </p>
                             </div>
                           </div>

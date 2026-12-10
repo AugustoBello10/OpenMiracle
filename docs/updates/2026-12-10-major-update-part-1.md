@@ -27,11 +27,12 @@
 > Aviso do Patch 10/12: *"The wiki will be updated with the latest major update informations in about 1-2 days, stay tuned!"*
 
 Nenhum dado abaixo foi ou será inventado:
-1. **Attribution (Nova Fórmula):** Curva matemática exata da nova fórmula de encantamento (*"succeed whenever at least one attribute has an eligible level based on the roll"*).
-2. **Pure Energies (Bônus e Preços):** Coeficientes numéricos exatos de dano de `Pure Energy`, `Intense Pure Energy` e `Concentrated Pure Energy` e preços no NPC Alexander.
-3. **Charms (Custos por Nível):** Tabela de custos de upgrade (Charm Points / Boss Points) e custo base de carga por nível.
-4. **Relic Box (Slots 7 e 8):** Quests específicas para os 2 últimos slots (*"Other quests may unlock the last two slots"*).
-5. **Boss Nefaris:** HP, experiência e tabela de loot oficiais.
+1. **Pure Energies (Bônus e Preços):** Coeficientes numéricos exatos de dano de `Pure Energy`, `Intense Pure Energy` e `Concentrated Pure Energy` e preços no NPC Alexander.
+2. **Charms (Custos por Nível):** Tabela de custos de upgrade (Charm Points / Boss Points) e custo base de carga por nível.
+3. **Relic Box (Slots 7 e 8):** Quests específicas para os 2 últimos slots (*"Other quests may unlock the last two slots"*).
+4. **Boss Nefaris:** HP, experiência e tabela de loot oficiais.
+
+*(Confirmado diretamente em 10/12/2026: percentuais base de `Attribution` — `10%/8%/6%` — e o bônus `+50%` do Grand Arcane Orb permaneceram inalterados; nova fórmula $P_{\text{sucesso}} = \max(\text{Tier 1 disponível})$ implementada na Calculadora de Atributos.)*
 
 ---
 

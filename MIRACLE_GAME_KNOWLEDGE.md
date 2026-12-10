@@ -82,9 +82,10 @@
   - **Custo de cargas:** Proporcional à classificação do equipamento (Classe 1 = 1 carga, Classe 2 = 2 cargas, ..., Classe 5 = 5 cargas).
   - Quebrar o selo garante **pelo menos 1 atributo**, podendo revelar mais atributos até o limite da classe.
   - Itens selados não podem receber Mystic Runes. Usar uma **Fiery Stone** em um item selado **apenas quebra o selo** *(Patch 10/12: não gera mais Pulverized Ores)*.
-* **Fórmula & Arcane Orbs:**
+* **Fórmula & Arcane Orbs (Confirmado 10/12/2026):**
   - Preço do **Arcane Orb** (NPC Alexander): **1.500 gold** *(aumentado de 1.000 gold)*.
-  - A fórmula de encantamento foi reformulada: o encantamento agora tem sucesso sempre que ao menos um atributo tiver um nível elegível na rolagem *(coeficientes exatos pendentes de publicação oficial da wiki)*.
+  - Percentuais base (`ATTRIBUTE_CHANCES`: `10%`, `8%`, `6%` no Nível 1) e multiplicador do **Grand Arcane Orb** (`+50%` = `1.5x`) **permaneceram inalterados**.
+  - **Nova Fórmula de Sucesso:** O encantamento agora tem sucesso sempre que **ao menos um atributo ainda disponível no item possuir um nível elegível na rolagem** (eliminando a antiga média). Assim, $P_{\text{sucesso}}(\text{base}) = \max_{a \in A_{\text{disponíveis}}} P(a, \text{Nível } 1)$ e $P_{\text{sucesso}}(\text{Grand}) = 1.5 \times P_{\text{sucesso}}(\text{base})$.
 * **Arcane Guardian Bless (6ª Bênção — Proteção contra 20% de perda de atributo na morte):**
   - Comprada com NPC Humphrey (Carlin) ou Eremo.
   - **Novo Custo (10/12/2026):** Calculado por $\text{level}^2$, com teto máximo de $200 \times \text{level}$ (`min(level², 200 * level)`).
