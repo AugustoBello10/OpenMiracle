@@ -180,15 +180,17 @@ export function calculateDefense(shielding: number, defense: number): number {
  * Calcula os custos de Bless e Morte
  */
 export function calculateBlessCosts(level: number) {
+  const safeLevel = Math.max(1, Number(level) || 1);
+
   // 5 Blesses Padrão
-  const standardBlessPrice = level <= 100 ? 10000 : 10000 + (level - 100) * 100;
+  const standardBlessPrice = safeLevel <= 100 ? 10000 : 10000 + (safeLevel - 100) * 100;
   const standardTotal = standardBlessPrice * 5;
 
-  // 6ª Bless (Bless Tome)
-  const blessTomePrice = 25000;
+  // 6ª Bless (Bless Tome — atualizado Major Update Part 1: 25k -> 10k, voltou a ser Relíquia 0.5x)
+  const blessTomePrice = 10000;
 
-  // 7ª Bless (Arcane Guardian)
-  const arcaneGuardianPrice = 200 * level;
+  // 7ª Bless (Arcane Guardian — atualizado Major Update Part 1: min(level², 200 * level))
+  const arcaneGuardianPrice = Math.min(safeLevel * safeLevel, 200 * safeLevel);
 
   // Amulet of Loss
   const aolPrice = 50000;

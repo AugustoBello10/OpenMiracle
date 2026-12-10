@@ -79,11 +79,19 @@ export const ArcaneGuardianCalculator: React.FC<ArcaneGuardianCalculatorProps> =
     return (realHours / hoursPerDay).toFixed(1);
   }, [realBattleMinutes, hoursPerDay]);
 
-  // Custo da bless: 200 gp * level
+  // Custo da bless (Major Update Part 1): level² com teto máximo de 200 gp * level
   const blessCost = useMemo(() => {
+    const lvl = Math.max(1, Number(characterLevel) || 1);
+    return Math.min(lvl * lvl, 200 * lvl);
+  }, [characterLevel]);
+
+  // Custo antigo (200 gp * level) para comparação de economia em levels < 200
+  const oldBlessCost = useMemo(() => {
     const lvl = Math.max(1, Number(characterLevel) || 1);
     return 200 * lvl;
   }, [characterLevel]);
+
+  const levelSavings = Math.max(0, oldBlessCost - blessCost);
 
   // Custo por hora real de hunt líquida
   const costPerHour = useMemo(() => {
@@ -356,7 +364,9 @@ export const ArcaneGuardianCalculator: React.FC<ArcaneGuardianCalculatorProps> =
                   placeholder="Ex: 100"
                 />
                 <span className="text-[10px] text-zinc-500 font-mono">
-                  {language === 'pt' ? 'Fórmula: 200 gp × Level' : 'Formula: 200 gp × Level'}
+                  {language === 'pt'
+                    ? 'Fórmula: min(Level², 200 × Level)'
+                    : 'Formula: min(Level², 200 × Level)'}
                 </span>
               </div>
 
@@ -448,6 +458,16 @@ export const ArcaneGuardianCalculator: React.FC<ArcaneGuardianCalculatorProps> =
                 <span className="text-zinc-400">{language === 'pt' ? 'Custo da Bless (Level ' + characterLevel + '):' : 'Bless Cost (Level ' + characterLevel + '):'}</span>
                 <div>{renderCoins(blessCost)}</div>
               </div>
+              {levelSavings > 0 && (
+                <div className="flex items-center justify-between text-[11px] bg-emerald-950/30 border border-emerald-500/20 rounded px-2.5 py-1">
+                  <span className="text-emerald-300 font-mono">
+                    {language === 'pt' ? 'Economia vs. fórmula antiga (200×Lv):' : 'Savings vs. old formula (200×Lv):'}
+                  </span>
+                  <span className="font-mono font-bold text-emerald-400">
+                    -{levelSavings.toLocaleString('pt-BR')} gp
+                  </span>
+                </div>
+              )}
               <div className="flex items-center justify-between text-xs">
                 <span className="text-zinc-400">{language === 'pt' ? 'Custo por hora real de hunt:' : 'Cost per true hunt hour:'}</span>
                 <span className="font-mono font-bold text-amber-300 text-sm">
@@ -551,7 +571,7 @@ export const ArcaneGuardianCalculator: React.FC<ArcaneGuardianCalculatorProps> =
                   • <strong className="text-amber-300">{language === 'pt' ? 'Proteção Exclusiva de Atributos:' : 'Exclusive Attribute Protection:'}</strong> {language === 'pt' ? 'Impede que seus itens percam os atributos encantados em caso de morte.' : 'Prevents your items from losing enchanted attributes upon death.'}
                 </p>
                 <p>
-                  • <strong className="text-amber-300">{language === 'pt' ? 'Contagem Apenas em Batalha:' : 'Countdown in Battle Only:'}</strong> {language === 'pt' ? 'O tempo é consumido exclusivamente enquanto você estiver em combate com o símbolo de batalha ativo (swords/pzk). Em Protection Zone (PZ) ou sem battle, o tempo fica pausado.' : 'The timer decreases only while in combat with active battle sign (swords/pzk). In PZ or without battle, time is paused.'}
+                  • <strong className="text-amber-300">{language === 'pt' ? 'Consumo de Duração (Update Dez/2026):' : 'Duration Consumption (Dec/2026 Update):'}</strong> {language === 'pt' ? 'A duração só é consumida enquanto o personagem estiver fora de Protection Zone (PZ) E com pelo menos 1 equipamento com atributos equipado. Dentro de PZ ou sem itens com atributos equipados, o tempo fica pausado.' : 'Duration is only consumed while the character is outside a Protection Zone (PZ) AND has at least 1 piece of equipment with attributes equipped. Inside PZ or without attributed gear equipped, time is paused.'}
                 </p>
               </div>
               <div className="space-y-2">
@@ -559,7 +579,7 @@ export const ArcaneGuardianCalculator: React.FC<ArcaneGuardianCalculatorProps> =
                   • <strong className="text-amber-300">{language === 'pt' ? 'Regra de 10% por Atributo:' : '10% Faster per Attribute:'}</strong> {language === 'pt' ? 'A cada atributo nos equipamentos equipados, o consumo fica 10% mais rápido. 10 atributos dobram a velocidade (2x).' : 'For each attribute on equipped gear, consumption is 10% faster. 10 attributes doubles burn speed (2x).'}
                 </p>
                 <p>
-                  • <strong className="text-amber-300">{language === 'pt' ? 'Onde Comprar:' : 'Where to Buy:'}</strong> {language === 'pt' ? 'Disponível com Humphrey em Carlin ou com Eremo em Edron pelo custo de 200 gp × Level do personagem.' : 'Available from Humphrey in Carlin or Eremo in Edron for 200 gp × Character Level.'}
+                  • <strong className="text-amber-300">{language === 'pt' ? 'Custo e Reembolso:' : 'Cost & Refund:'}</strong> {language === 'pt' ? 'Disponível com Humphrey em Carlin ou Eremo em Edron por Level² gold (teto de 200 gp × Level a partir do level 200). Em reembolsos do servidor, blessings ativas viram Redemption Seal e o tempo de Arcane Guardian reembolsado é somado ao tempo restante.' : 'Available from Humphrey in Carlin or Eremo in Edron for Level² gold (capped at 200 gp × Level from level 200+). On server refunds, active blessings become a Redemption Seal and refunded Arcane Guardian time is added to your remaining duration.'}
                 </p>
               </div>
             </div>

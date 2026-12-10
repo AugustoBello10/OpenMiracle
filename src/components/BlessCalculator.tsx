@@ -12,6 +12,7 @@ export function BlessCalculator({ t }: BlessCalculatorProps) {
   const [level, setLevel] = useState<number>(100);
   const [activeMap, setActiveMap] = useState<{ name: string; city: string; x: number; y: number; z: number } | null>(null);
   const costs = useMemo(() => calculateBlessCosts(level), [level]);
+  const isPt = t('characterLevel') === 'Level do Personagem';
 
   const renderCostCoins = (totalGold: number, rightAlign: boolean = false, isLarge: boolean = false) => {
     if (totalGold <= 0) return <span className="text-medieval-gold font-bold">0</span>;
@@ -124,19 +125,34 @@ export function BlessCalculator({ t }: BlessCalculatorProps) {
             {t('blessDetails')}
           </h3>
           <div className="grid grid-cols-1 gap-x-8 gap-y-4 text-xs sm:text-sm text-medieval-text/70 leading-relaxed font-mono">
-            <p>• <span className="text-red-400 font-bold">Penalidade Padrão:</span> A penalidade padrão ao morrer no Miracle é de <span className="text-white font-bold">10%</span> na experiência e skills/magic level.</p>
-            <p>• <span className="text-medieval-gold">Redução de XP/Skill:</span> Cada bless protege <span className="text-green-400 font-bold">0.8%</span> e a Promotion protege <span className="text-green-400 font-bold">3%</span>.</p>
-            <p>• <span className="text-medieval-gold">{t('standardBless')}:</span> 10k fixo até o lvl 100. Após isso, +100gp por level cada.</p>
-            <p>• <span className="text-medieval-gold">{t('tomeBless')}:</span> Custo fixo de 25k no NPC Eremo. (Também protege XP/Skills)</p>
-            <p>• <span className="text-blue-400 font-bold">{t('arcaneBless')}:</span> É a única bless que <span className="text-red-400">não protege XP/Skills</span>. Ela protege seus itens de perderem <span className="text-blue-300 font-bold">atributos</span> e tem duração de 10 dias. <i>Atenção: A cada atributo adicional que você possua equipado, o tempo total de 10 dias é reduzido em 10%.</i> Custo: 200gp x Level.</p>
-            <p>• <span className="text-medieval-gold">Amulet of Loss:</span> Protege a queda da mochila (backpack) e equipamentos base. Custo fixo de 50k.</p>
+            {isPt ? (
+              <>
+                <p>• <span className="text-red-400 font-bold">Penalidade Padrão:</span> A penalidade padrão ao morrer no Miracle é de <span className="text-white font-bold">10%</span> na experiência e skills/magic level.</p>
+                <p>• <span className="text-medieval-gold">Redução de XP/Skill:</span> Cada bless protege <span className="text-green-400 font-bold">0.8%</span> e a Promotion protege <span className="text-green-400 font-bold">3%</span>.</p>
+                <p>• <span className="text-medieval-gold">{t('standardBless')}:</span> 10k fixo até o lvl 100. Após isso, +100gp por level cada.</p>
+                <p>• <span className="text-medieval-gold">{t('tomeBless')}:</span> Custo reduzido de 25k para <span className="text-emerald-400 font-bold">10k</span> no NPC Eremo. Voltou a funcionar como <span className="text-amber-300 font-bold">Relíquia</span> na Relic Box (multiplicador 0.5x de consumo de energia de slot).</p>
+                <p>• <span className="text-blue-400 font-bold">{t('arcaneBless')}:</span> Protege seus itens contra a perda de <span className="text-blue-300 font-bold">atributos</span> na morte (não protege XP/Skills). Novo custo: <span className="text-emerald-400 font-bold">Level²</span> gold, limitado ao teto máximo de <span className="text-white font-bold">200 gp × Level</span>. Duração consumida apenas fora de PZ e enquanto houver pelo menos 1 equipamento com atributos equipado.</p>
+                <p>• <span className="text-medieval-gold">Sistema de Reembolso (Refund):</span> Caso já possua blessings ativas, elas são convertidas em um <span className="text-white font-bold">Redemption Seal</span>, e o tempo reembolsado de Arcane Guardian é somado ao tempo restante atual.</p>
+                <p>• <span className="text-medieval-gold">Amulet of Loss:</span> Protege a queda da mochila (backpack) e equipamentos base. Custo fixo de 50k.</p>
+              </>
+            ) : (
+              <>
+                <p>• <span className="text-red-400 font-bold">Default Penalty:</span> Base death penalty in Miracle is <span className="text-white font-bold">10%</span> for experience and skills/magic level.</p>
+                <p>• <span className="text-medieval-gold">XP/Skill Reduction:</span> Each blessing reduces loss by <span className="text-green-400 font-bold">0.8%</span> and Promotion reduces by <span className="text-green-400 font-bold">3%</span>.</p>
+                <p>• <span className="text-medieval-gold">{t('standardBless')}:</span> Fixed 10k up to level 100. After that, +100 gp per level each.</p>
+                <p>• <span className="text-medieval-gold">{t('tomeBless')}:</span> Price reduced from 25k to <span className="text-emerald-400 font-bold">10k</span> at NPC Eremo. Once again functions as a <span className="text-amber-300 font-bold">Relic</span> in the Relic Box (0.5x slot energy consumption multiplier).</p>
+                <p>• <span className="text-blue-400 font-bold">{t('arcaneBless')}:</span> Protects your items from losing <span className="text-blue-300 font-bold">attributes</span> upon death (does not protect XP/Skills). New cost: <span className="text-emerald-400 font-bold">Level²</span> gold, capped at <span className="text-white font-bold">200 gp × Level</span>. Duration is only consumed outside PZ while wearing at least 1 attributed item.</p>
+                <p>• <span className="text-medieval-gold">Refund System:</span> Active blessings are converted into a <span className="text-white font-bold">Redemption Seal</span>, and refunded Arcane Guardian duration is added to your remaining time.</p>
+                <p>• <span className="text-medieval-gold">Amulet of Loss:</span> Protects backpack and base equipment drop. Fixed cost of 50k.</p>
+              </>
+            )}
           </div>
         </div>
 
         {/* Seção de Localizações */}
         <div className="medieval-card p-6 sm:p-8">
           <h3 className="text-medieval-gold font-black uppercase text-sm tracking-widest mb-6">
-            Localização das Blessings
+            {isPt ? 'Localização das Blessings' : 'Blessing Locations'}
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -153,7 +169,7 @@ export function BlessCalculator({ t }: BlessCalculatorProps) {
                       className="flex items-center justify-between gap-2 bg-medieval-gold/10 hover:bg-medieval-gold/20 text-medieval-gold text-xs font-bold py-2 px-3 rounded-lg border border-medieval-gold/20 transition-all w-full"
                     >
                       <span className="text-medieval-text/70">{loc.label}</span>
-                      <span>Ver no Mapa</span>
+                      <span>{isPt ? 'Ver no Mapa' : 'View on Map'}</span>
                     </button>
                   ))}
                 </div>
