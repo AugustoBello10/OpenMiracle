@@ -1012,6 +1012,7 @@ export default function App() {
   const [attrCategory, setAttrCategory] = useState<string>("Helmets");
   const [attrItemName, setAttrItemName] = useState<string>(ATTRIBUTE_DATA["Helmets"][0].name);
   const [existingAttrs, setExistingAttrs] = useState<string[]>([]);
+  const [attrOrbMode, setAttrOrbMode] = useState<'normal' | 'grand'>('normal');
   const [isAttrDropdownOpen, setIsAttrDropdownOpen] = useState(false);
   const attrDropdownRef = useRef<HTMLDivElement>(null);
 
@@ -1032,24 +1033,49 @@ export default function App() {
 
   // Lógica de Cálculo de Atributos (Major Update Part 1 — confirmada em 10/12/2026)
   // Sucesso ocorre sempre que ao menos 1 atributo disponível tiver nível elegível na rolagem:
-  // P_sucesso(base) = max(Tier 1 entre atributos disponíveis); Grand Arcane Orb = base * 1.5
+  // P_sucesso(nível k) = max(chances[k-1] entre atributos disponíveis); Grand Arcane Orb = 1.5x
   const attrResult = useMemo(() => {
     const item = ATTRIBUTE_DATA[attrCategory]?.find(i => i.name === attrItemName);
-    if (!item) return { base: 0, grand: 0, oldBase: 0, oldGrand: 0, isFull: false, remainingCount: 0 };
+    if (!item) {
+      return {
+        base: 0,
+        grand: 0,
+        oldBase: 0,
+        oldGrand: 0,
+        isFull: false,
+        itemClass: 0,
+        tierMaxChances: [] as Array<{ level: number; base: number; grand: number }>,
+        rows: [] as Array<{ name: string; isOccupied: boolean; chances: Array<number | null> }>
+      };
+    }
 
     const remainingAttrs = item.attributes.filter(a => !existingAttrs.includes(a));
     const isFull = existingAttrs.length >= item.class || remainingAttrs.length === 0;
 
-    let maxTier1 = 0;
     let oldSum = 0;
     let oldLevels = 0;
+
+    const tierMaxChances: Array<{ level: number; base: number; grand: number }> = [];
+    for (let lvlIdx = 0; lvlIdx < item.class; lvlIdx++) {
+      let maxForTier = 0;
+      if (!isFull) {
+        remainingAttrs.forEach(attr => {
+          const chances = ATTRIBUTE_CHANCES[attr];
+          if (chances && lvlIdx < chances.length && chances[lvlIdx] > maxForTier) {
+            maxForTier = chances[lvlIdx];
+          }
+        });
+      }
+      tierMaxChances.push({
+        level: lvlIdx + 1,
+        base: Number(maxForTier.toFixed(2)),
+        grand: Number((maxForTier * 1.5).toFixed(2))
+      });
+    }
 
     remainingAttrs.forEach(attr => {
       const chances = ATTRIBUTE_CHANCES[attr];
       if (chances && chances.length > 0) {
-        if (chances[0] > maxTier1) {
-          maxTier1 = chances[0];
-        }
         const levelsToTake = Math.min(item.class, chances.length);
         for (let i = 0; i < levelsToTake; i++) {
           oldSum += chances[i];
@@ -1058,16 +1084,31 @@ export default function App() {
       }
     });
 
-    const base = isFull ? 0 : maxTier1;
+    const rows = item.attributes.map(attr => {
+      const chances = ATTRIBUTE_CHANCES[attr] || [];
+      const levelValues: Array<number | null> = [];
+      for (let i = 0; i < item.class; i++) {
+        levelValues.push(i < chances.length ? chances[i] : null);
+      }
+      return {
+        name: attr,
+        isOccupied: existingAttrs.includes(attr),
+        chances: levelValues
+      };
+    });
+
+    const base = tierMaxChances[0]?.base ?? 0;
     const oldBase = (!isFull && oldLevels > 0) ? oldSum / oldLevels : 0;
 
     return {
-      base: Number(base.toFixed(2)),
+      base,
       grand: Number((base * 1.5).toFixed(2)),
       oldBase: Number(oldBase.toFixed(2)),
       oldGrand: Number((oldBase * 1.5).toFixed(2)),
       isFull,
-      remainingCount: remainingAttrs.length
+      itemClass: item.class,
+      tierMaxChances,
+      rows
     };
   }, [attrCategory, attrItemName, existingAttrs]);
 
@@ -2247,10 +2288,135 @@ export default function App() {
                                </div>
                              </div>
 
-                            {/* Atributos Permitidos (Interativo: clique para marcar atributos já presentes no item) */}
+                            {/* CAMADA 1: Sucesso Geral (Qualquer Atributo / Nível 1+) */}
+                            <div className="space-y-3 pt-4 border-t border-medieval-gold/20">
+                              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                                <div>
+                                  <h3 className="text-xs font-black uppercase tracking-widest text-medieval-gold">
+                                    {language === 'pt'
+                                      ? 'Chance de Sucesso Geral (Qualquer Atributo / Nível 1+)'
+                                      : 'Overall Success Chance (Any Attribute / Tier 1+)'}
+                                  </h3>
+                                  <p className="text-[11px] text-stone-400 font-mono mt-0.5">
+                                    {language === 'pt'
+                                      ? 'Representa a chance de NÃO falhar (pegar no mínimo Nível 1). Para níveis altos (Nv. 2 a 5), confira as faixas abaixo.'
+                                      : 'Represents the chance of NOT failing (rolling at least Tier 1). For higher tiers (Lv. 2 to 5), check the tiers breakdown below.'}
+                                  </p>
+                                </div>
+                              </div>
+
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div className={`text-center p-4 rounded-lg border transition-all ${attrOrbMode === 'normal' ? 'bg-black/60 border-medieval-gold/50' : 'bg-black/40 border-medieval-gold/15'}`}>
+                                  <p className="text-medieval-gold/70 uppercase text-[10px] font-bold tracking-widest">
+                                    Normal Arcane Orb (1.500 gp)
+                                  </p>
+                                  <div className="text-4xl font-black text-medieval-gold my-1">
+                                    {attrResult.base}%
+                                  </div>
+                                  <p className="text-[10px] font-mono text-stone-400">
+                                    {language === 'pt' ? 'Qualquer atributo (Nível 1+)' : 'Any attribute (Tier 1+)'}
+                                    {!attrResult.isFull && attrResult.oldBase > 0 && (
+                                      <> • {language === 'pt' ? 'Antes:' : 'Before:'} <span className="line-through text-stone-500">{attrResult.oldBase}%</span></>
+                                    )}
+                                  </p>
+                                </div>
+                                <div className={`text-center p-4 rounded-lg border transition-all ${attrOrbMode === 'grand' ? 'bg-medieval-gold/10 border-medieval-gold' : 'bg-medieval-gold/5 border-medieval-gold/30'}`}>
+                                  <p className="text-medieval-gold uppercase text-[10px] font-bold tracking-widest">
+                                    Grand Arcane Orb (+50%)
+                                  </p>
+                                  <div className="text-4xl font-black text-medieval-gold shadow-medieval-gold my-1">
+                                    {attrResult.grand}%
+                                  </div>
+                                  <p className="text-[10px] font-mono text-emerald-300/80">
+                                    {language === 'pt' ? 'Qualquer atributo (Nível 1+)' : 'Any attribute (Tier 1+)'}
+                                    {!attrResult.isFull && attrResult.oldGrand > 0 && (
+                                      <> • {language === 'pt' ? 'Antes:' : 'Before:'} <span className="line-through text-stone-500">{attrResult.oldGrand}%</span></>
+                                    )}
+                                  </p>
+                                </div>
+                              </div>
+                            </div>
+
+                            {/* CAMADA 2: Teto Real por Nível Mínimo (Nv. 1+ até Classe do Item) */}
+                            <div className="bg-black/40 p-4 sm:p-5 rounded-xl border border-medieval-gold/20 space-y-4">
+                              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                  <h3 className="text-xs font-black uppercase tracking-widest text-medieval-gold">
+                                    {language === 'pt'
+                                      ? 'Chance Máxima de Abrir Elegibilidade por Nível'
+                                      : 'Max Chance to Unlock Eligibility by Tier'}
+                                  </h3>
+                                  <p className="text-[10px] text-stone-400 font-mono mt-0.5">
+                                    {language === 'pt'
+                                      ? 'Alternar orbe atualiza a faixa de níveis e toda a matriz de atributos abaixo.'
+                                      : 'Switching orb updates the tier strip and the full attribute matrix below.'}
+                                  </p>
+                                </div>
+
+                                <div className="inline-flex rounded-lg bg-black/70 border border-medieval-gold/25 p-1 self-start sm:self-auto">
+                                  <button
+                                    type="button"
+                                    onClick={() => setAttrOrbMode('normal')}
+                                    className={`px-3 py-1.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                                      attrOrbMode === 'normal'
+                                        ? 'bg-medieval-gold text-black'
+                                        : 'text-stone-400 hover:text-white'
+                                    }`}
+                                  >
+                                    Normal (1.0x)
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => setAttrOrbMode('grand')}
+                                    className={`px-3 py-1.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                                      attrOrbMode === 'grand'
+                                        ? 'bg-medieval-gold text-black'
+                                        : 'text-stone-400 hover:text-white'
+                                    }`}
+                                  >
+                                    Grand Orb (1.5x)
+                                  </button>
+                                </div>
+                              </div>
+
+                              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
+                                {attrResult.tierMaxChances.map((tInfo) => {
+                                  const activeVal = attrOrbMode === 'grand' ? tInfo.grand : tInfo.base;
+                                  const otherVal = attrOrbMode === 'grand' ? tInfo.base : tInfo.grand;
+                                  const tierColor =
+                                    tInfo.level === 1 ? 'border-white/30 text-white' :
+                                    tInfo.level === 2 ? 'border-emerald-500/40 text-emerald-400' :
+                                    tInfo.level === 3 ? 'border-sky-500/40 text-sky-400' :
+                                    tInfo.level === 4 ? 'border-purple-500/40 text-purple-400' :
+                                    'border-amber-400/50 text-amber-300';
+                                  return (
+                                    <div key={tInfo.level} className={`bg-black/60 rounded-lg border p-3 text-center ${tierColor}`}>
+                                      <span className="text-[10px] font-mono uppercase tracking-wider text-stone-400 block">
+                                        {language === 'pt'
+                                          ? (tInfo.level === attrResult.itemClass ? `Nível ${tInfo.level} (Máx)` : `Nível ${tInfo.level}+`)
+                                          : (tInfo.level === attrResult.itemClass ? `Tier ${tInfo.level} (Max)` : `Tier ${tInfo.level}+`)}
+                                      </span>
+                                      <span className="text-xl font-black font-mono block my-0.5">
+                                        {activeVal}%
+                                      </span>
+                                      <span className="text-[9px] font-mono text-stone-500 block">
+                                        {attrOrbMode === 'grand' ? `Normal: ${otherVal}%` : `Grand: ${otherVal}%`}
+                                      </span>
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            </div>
+
+                            {/* CAMADA 3: Matriz Completa Interativa (Atributo x Nível) */}
                             {(() => {
-                              const currentAttrItem = ATTRIBUTE_DATA[attrCategory]?.find(i => i.name === attrItemName);
-                              const maxSlots = currentAttrItem?.class || 0;
+                              const maxSlots = attrResult.itemClass;
+                              const mult = attrOrbMode === 'grand' ? 1.5 : 1;
+                              const formatPct = (val: number | null) => {
+                                if (val === null) return '-';
+                                const calc = Number((val * mult).toFixed(2));
+                                return `${calc}%`;
+                              };
                               const toggleExistingAttr = (attr: string) => {
                                 setExistingAttrs(prev => {
                                   if (prev.includes(attr)) return prev.filter(a => a !== attr);
@@ -2259,16 +2425,18 @@ export default function App() {
                                 });
                               };
                               return (
-                                <div className="bg-black/40 p-4 rounded border border-medieval-gold/20 space-y-3">
+                                <div className="bg-black/40 p-4 sm:p-5 rounded-xl border border-medieval-gold/20 space-y-3">
                                   <div className="flex flex-wrap items-center justify-between gap-2">
                                     <div>
-                                      <p className="text-xs uppercase text-medieval-gold/80 font-bold tracking-tighter">
-                                        {t('allowedAttributes')} ({language === 'pt' ? `Slots ocupados: ${existingAttrs.length}/${maxSlots}` : `Occupied slots: ${existingAttrs.length}/${maxSlots}`})
-                                      </p>
+                                      <h3 className="text-xs uppercase text-medieval-gold font-black tracking-widest">
+                                        {language === 'pt'
+                                          ? `Matriz de Chances por Atributo × Nível (${attrOrbMode === 'grand' ? 'Grand Arcane Orb 1.5x' : 'Normal Orb 1.0x'})`
+                                          : `Attribute × Tier Chance Matrix (${attrOrbMode === 'grand' ? 'Grand Arcane Orb 1.5x' : 'Normal Orb 1.0x'})`}
+                                      </h3>
                                       <p className="text-[10px] text-stone-400 font-mono mt-0.5">
                                         {language === 'pt'
-                                          ? 'Clique nos atributos que seu item JÁ possui para calcular a chance exata do próximo encantamento.'
-                                          : 'Click attributes your item ALREADY has to calculate the exact chance for the next enchantment.'}
+                                          ? `Slots ocupados: ${existingAttrs.length}/${maxSlots} — Clique em qualquer linha para marcar atributos que seu item JÁ possui.`
+                                          : `Occupied slots: ${existingAttrs.length}/${maxSlots} — Click any row to mark attributes your item ALREADY has.`}
                                       </p>
                                     </div>
                                     {existingAttrs.length > 0 && (
@@ -2277,87 +2445,93 @@ export default function App() {
                                         onClick={() => setExistingAttrs([])}
                                         className="text-[10px] font-mono font-bold uppercase px-2.5 py-1 rounded border border-medieval-gold/30 text-medieval-gold hover:bg-medieval-gold/10 cursor-pointer"
                                       >
-                                        {language === 'pt' ? 'Limpar' : 'Clear'}
+                                        {language === 'pt' ? 'Limpar Seleção' : 'Clear Selection'}
                                       </button>
                                     )}
                                   </div>
-                                  <div className="flex flex-wrap gap-2">
-                                    {currentAttrItem?.attributes.map(attr => {
-                                      const isOccupied = existingAttrs.includes(attr);
-                                      const tier1Chance = ATTRIBUTE_CHANCES[attr]?.[0] ?? 0;
-                                      const isLimitReached = !isOccupied && existingAttrs.length >= maxSlots;
-                                      return (
-                                        <button
-                                          key={attr}
-                                          type="button"
-                                          disabled={isLimitReached}
-                                          onClick={() => toggleExistingAttr(attr)}
-                                          className={`px-2.5 py-1 rounded text-[10px] font-bold uppercase font-mono transition-all border cursor-pointer flex items-center gap-1.5 ${
-                                            isOccupied
-                                              ? 'bg-zinc-900/80 border-zinc-700 text-stone-500 line-through'
-                                              : isLimitReached
-                                                ? 'bg-black/30 border-white/10 text-stone-600 cursor-not-allowed'
-                                                : 'bg-medieval-gold/10 border-medieval-gold/30 text-medieval-gold hover:bg-medieval-gold/20 hover:border-medieval-gold'
-                                          }`}
-                                        >
-                                          <span>{attr}</span>
-                                          <span className={`text-[9px] px-1 rounded ${
-                                            isOccupied
-                                              ? 'bg-zinc-800 text-stone-500'
-                                              : tier1Chance >= 10
-                                                ? 'bg-emerald-950/70 text-emerald-300'
-                                                : tier1Chance >= 8
-                                                  ? 'bg-sky-950/70 text-sky-300'
-                                                  : 'bg-purple-950/70 text-purple-300'
-                                          }`}>
-                                            {tier1Chance}%
-                                          </span>
-                                        </button>
-                                      );
-                                    })}
+
+                                  {attrResult.isFull && (
+                                    <div className="p-2.5 rounded bg-amber-950/40 border border-amber-500/40 text-center text-xs font-mono text-amber-300">
+                                      {language === 'pt'
+                                        ? 'Este item atingiu o limite máximo de atributos para a sua classe (0% para novos atributos).'
+                                        : 'This item has reached the maximum attribute slots for its class (0% for new attributes).'}
+                                    </div>
+                                  )}
+
+                                  <div className="overflow-x-auto rounded-lg border border-white/10">
+                                    <table className="w-full text-left border-collapse text-xs font-mono">
+                                      <thead>
+                                        <tr className="bg-black/80 border-b border-medieval-gold/20 text-[10px] uppercase tracking-wider text-medieval-gold">
+                                          <th className="py-2.5 px-3">{language === 'pt' ? 'Atributo (Clique se já possui)' : 'Attribute (Click if owned)'}</th>
+                                          {Array.from({ length: maxSlots }, (_, idx) => (
+                                            <th key={idx} className="py-2.5 px-2 text-center whitespace-nowrap">
+                                              {language === 'pt' ? `Nv. ${idx + 1}` : `Lv. ${idx + 1}`}
+                                            </th>
+                                          ))}
+                                          <th className="py-2.5 px-3 text-right">{language === 'pt' ? 'Estado' : 'State'}</th>
+                                        </tr>
+                                      </thead>
+                                      <tbody className="divide-y divide-white/5">
+                                        {attrResult.rows.map((row) => {
+                                          const isLimitReached = !row.isOccupied && existingAttrs.length >= maxSlots;
+                                          return (
+                                            <tr
+                                              key={row.name}
+                                              onClick={() => { if (!isLimitReached) toggleExistingAttr(row.name); }}
+                                              className={`transition-colors ${
+                                                row.isOccupied
+                                                  ? 'bg-zinc-900/60 text-stone-500 cursor-pointer'
+                                                  : isLimitReached
+                                                    ? 'bg-black/20 text-stone-600 cursor-not-allowed'
+                                                    : 'hover:bg-medieval-gold/10 text-stone-200 cursor-pointer'
+                                              }`}
+                                            >
+                                              <td className="py-2 px-3 font-bold uppercase whitespace-nowrap">
+                                                <span className={row.isOccupied ? 'line-through text-stone-500' : 'text-medieval-gold'}>
+                                                  {row.name}
+                                                </span>
+                                              </td>
+                                              {row.chances.map((val, cIdx) => (
+                                                <td key={cIdx} className="py-2 px-2 text-center whitespace-nowrap">
+                                                  {val === null ? (
+                                                    <span className="text-stone-600">-</span>
+                                                  ) : (
+                                                    <span className={
+                                                      row.isOccupied
+                                                        ? 'text-stone-600 line-through'
+                                                        : cIdx === 0 && val >= 10
+                                                          ? 'text-emerald-400 font-bold'
+                                                          : cIdx === 0 && val >= 8
+                                                            ? 'text-sky-400 font-bold'
+                                                            : cIdx === maxSlots - 1
+                                                              ? 'text-amber-300 font-bold'
+                                                              : 'text-stone-300'
+                                                    }>
+                                                      {formatPct(val)}
+                                                    </span>
+                                                  )}
+                                                </td>
+                                              ))}
+                                              <td className="py-2 px-3 text-right whitespace-nowrap text-[10px] uppercase">
+                                                {row.isOccupied ? (
+                                                  <span className="px-2 py-0.5 rounded bg-zinc-800 text-stone-400 border border-zinc-700">
+                                                    {language === 'pt' ? 'Ocupado' : 'Owned'}
+                                                  </span>
+                                                ) : (
+                                                  <span className="px-2 py-0.5 rounded bg-emerald-950/50 text-emerald-400 border border-emerald-500/30">
+                                                    {language === 'pt' ? 'Disponível' : 'Available'}
+                                                  </span>
+                                                )}
+                                              </td>
+                                            </tr>
+                                          );
+                                        })}
+                                      </tbody>
+                                    </table>
                                   </div>
                                 </div>
                               );
                             })()}
-
-                            {/* Resultados de Atributos */}
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-medieval-gold/20">
-                              <div className="text-center p-4 bg-black/40 rounded border border-medieval-gold/10 space-y-1">
-                                <p className="text-medieval-gold/60 uppercase text-[10px] font-bold tracking-widest">
-                                  Normal Arcane Orb (1.500 gp)
-                                </p>
-                                <div className="text-4xl font-black text-medieval-gold">
-                                  {attrResult.base}%
-                                </div>
-                                {!attrResult.isFull && attrResult.oldBase > 0 && (
-                                  <p className="text-[10px] font-mono text-stone-400">
-                                    {language === 'pt' ? 'Antes (média antiga):' : 'Before (old average):'}{' '}
-                                    <span className="line-through text-stone-500">{attrResult.oldBase}%</span>
-                                  </p>
-                                )}
-                              </div>
-                              <div className="text-center p-4 bg-medieval-gold/5 rounded border border-medieval-gold/30 space-y-1">
-                                <p className="text-medieval-gold uppercase text-[10px] font-bold tracking-widest">
-                                  Grand Arcane Orb (+50%)
-                                </p>
-                                <div className="text-4xl font-black text-medieval-gold shadow-medieval-gold">
-                                  {attrResult.grand}%
-                                </div>
-                                {!attrResult.isFull && attrResult.oldGrand > 0 && (
-                                  <p className="text-[10px] font-mono text-emerald-300/80">
-                                    {language === 'pt' ? 'Antes (média antiga):' : 'Before (old average):'}{' '}
-                                    <span className="line-through text-stone-500">{attrResult.oldGrand}%</span>
-                                  </p>
-                                )}
-                              </div>
-                            </div>
-                            {attrResult.isFull && (
-                              <p className="text-center text-xs font-mono text-amber-300">
-                                {language === 'pt'
-                                  ? 'Este item atingiu o limite máximo de atributos para a sua classe.'
-                                  : 'This item has reached the maximum attribute slots for its class.'}
-                              </p>
-                            )}
 
                           </div>
                         </div>
