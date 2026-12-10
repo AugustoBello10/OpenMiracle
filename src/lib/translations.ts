@@ -223,6 +223,7 @@ export const translations = {
     helpImprove: "Ajude a melhorar: Envie seus resultados de encantamento no Discord.",
     
     // Alchemy
+    alchemySkill: "Skill de Alquimia",
     alchemySubtitle: "Encantamentos, Conversão de Gold e Overcharge de Runas",
     goldConversion: "Conversão de Gold",
     goldConverter: "Gold Converter",
@@ -635,6 +636,7 @@ export const translations = {
     helpImprove: "Help improve: Send your enchantment results on Discord.",
     
     // Alchemy
+    alchemySkill: "Alchemy Skill",
     alchemySubtitle: "Enchantments, Gold Conversion, and Rune Overcharging",
     goldConversion: "Gold Conversion",
     goldConverter: "Gold Converter",

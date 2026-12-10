@@ -1664,8 +1664,8 @@ export function CustomSystemsView({ language }: CustomSystemsViewProps) {
     {
       id: 'attribution',
       name: language === 'pt' ? 'Attribution System' : 'Attribution System',
-      desc: language === 'pt' ? 'Encantamento com Mystic Runes, 50 atributos, Arcane Bless e tabela de chances.' : 'Mystic Rune enchantments, 50 attributes, Arcane Bless and chance table.',
-      icon: '/images/miracle/features/grand_arcane_orb.png'
+      desc: language === 'pt' ? 'Encantamento com Mystic Runes, itens selados (Unbound Rune) e Arcane Guardian.' : 'Mystic Rune enchantments, sealed items (Unbound Rune), and Arcane Guardian.',
+      icon: '/images/miracle/features/7611.gif'
     },
     {
       id: 'exaltation_forge',
@@ -1701,13 +1701,13 @@ export function CustomSystemsView({ language }: CustomSystemsViewProps) {
       id: 'bestiary_charms',
       name: language === 'pt' ? 'Bestiary, Bosstiary & Charms' : 'Bestiary, Bosstiary & Charms',
       desc: language === 'pt' ? 'Criaturas Corrupted, Charm Vessel, Bosstiary com Boss Points e 21 novos Charms.' : 'Corrupted creatures, Charm Vessel, Bosstiary with Boss Points, and 21 new Charms.',
-      icon: '/images/miracle/features/demonicessence.gif'
+      icon: '/images/miracle/creatures/demon.png'
     },
     {
       id: 'spawn_demonic',
       name: language === 'pt' ? 'Spawn & Demonic Essences' : 'Spawn & Essences',
       desc: language === 'pt' ? 'Campos roxos de respawn acelerado e vermelhos de monstros fortificados.' : 'Purple fast respawns and red empowered monster fields.',
-      icon: '/images/miracle/features/demonicessence.gif'
+      icon: '/images/miracle/items/demonic_essence_6500.gif'
     }
   ];
 
