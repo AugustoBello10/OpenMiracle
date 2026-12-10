@@ -1123,11 +1123,11 @@ export function CustomSystemsView({ language }: CustomSystemsViewProps) {
                     name: 'Shadow',
                     img: '/images/miracle/items/shadow_training_sword_9599.gif',
                     reduction: '-20% de Intervalo',
-                    meleeCharges: '21.600 charges',
-                    magicCharges: '14.400 charges',
-                    shieldCharges: '43.200 charges',
-                    descPt: 'Tier lendário com a maior quantidade de cargas.',
-                    descEn: 'Legendary tier with maximum charges.'
+                    meleeCharges: '14.400 charges',
+                    magicCharges: '10.800 charges',
+                    shieldCharges: '28.800 charges',
+                    descPt: 'Encantada com Shadow Crystal (drop de Corrupted). Maior quantidade de cargas.',
+                    descEn: 'Enchanted with Shadow Crystal (Corrupted loot). Maximum charges.'
                   }
                 ].map((t) => (
                   <div key={t.name} className="bg-black/60 p-3.5 rounded-lg border border-white/10 flex flex-col justify-between">
@@ -1152,19 +1152,47 @@ export function CustomSystemsView({ language }: CustomSystemsViewProps) {
               </div>
             </div>
 
-            {/* AS 7 ARMAS BÁSICAS */}
+            {/* UNIFICAÇÃO E NOVA MECÂNICA DA TRAINING WAND */}
+            <div className="bg-black/60 p-5 rounded-xl border border-purple-500/30 space-y-2.5">
+              <h3 className="text-base font-bold text-purple-300 uppercase tracking-wider">
+                {language === 'pt' ? 'Unificação das Training Wands & Treino de Magic Level' : 'Training Wand Unification & Magic Level Training'}
+              </h3>
+              <ul className="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-stone-300">
+                <li>
+                  {language === 'pt'
+                    ? 'Training Wands e Training Rods foram unificadas — permanecem apenas Training Wands no jogo.'
+                    : 'Training Wands and Training Rods have been unified — only Training Wands remain in the game.'}
+                </li>
+                <li>
+                  {language === 'pt'
+                    ? 'Training Wand (Regular): possui 5 de ataque e realiza ataques melee. O treino de Magic Level segue a mecânica tradicional baseada em blood hits (concedendo 1 mana gasta por blood hit).'
+                    : 'Training Wand (Regular): has 5 attack and performs melee attacks. Magic Level training follows traditional blood-hit mechanics (granting 1 mana spent per blood hit).'}
+                </li>
+                <li>
+                  {language === 'pt'
+                    ? 'Enchanted Training Wands (Spark, Lightning e Inferno): possuem 20 de ataque, realizam ataques melee, concedem 1 mana gasta e restauram 1 ponto de mana ao personagem a cada blood hit.'
+                    : 'Enchanted Training Wands (Spark, Lightning, and Inferno): have 20 attack, perform melee attacks, grant 1 mana spent, and restore 1 mana point to the character per blood hit.'}
+                </li>
+                <li>
+                  {language === 'pt'
+                    ? 'A fórmula de dano das Training Wands utiliza Magic Level em vez de combat skills.'
+                    : 'Training Wand damage formula uses Magic Level instead of combat skills.'}
+                </li>
+              </ul>
+            </div>
+
+            {/* AS 6 ARMAS BÁSICAS (APÓS UNIFICAÇÃO DE WANDS/RODS) */}
             <div className="space-y-3 pt-4 border-t border-medieval-gold/20">
               <h3 className="text-base font-bold text-medieval-gold uppercase tracking-wider">
-                {language === 'pt' ? 'Catálogo das 7 Armas de Treino Base' : 'The 7 Base Training Weapons'}
+                {language === 'pt' ? 'Catálogo das 6 Armas de Treino Base' : 'The 6 Base Training Weapons'}
               </h3>
-              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
                 {[
                   { name: 'Training Sword', img: '/images/miracle/items/training_sword_7481.gif', skill: 'Sword' },
                   { name: 'Training Axe', img: '/images/miracle/items/training_axe_7482.gif', skill: 'Axe' },
                   { name: 'Training Club', img: '/images/miracle/items/training_club_7483.gif', skill: 'Club' },
                   { name: 'Training Spear', img: '/images/miracle/items/training_spear_7613.gif', skill: 'Distance' },
                   { name: 'Training Wand', img: '/images/miracle/items/training_wand_7486.gif', skill: 'Magic Level' },
-                  { name: 'Training Rod', img: '/images/miracle/items/training_rod_7485.gif', skill: 'Magic Level' },
                   { name: 'Training Shield', img: '/images/miracle/items/training_shield_7505.gif', skill: 'Shielding' },
                 ].map((w) => (
                   <div key={w.name} className="bg-black/60 p-3 rounded-lg border border-medieval-gold/20 flex flex-col items-center gap-1.5 text-center">

@@ -24,6 +24,7 @@ interface ItemRecord {
   hitPercent?: string | null;
   breakChance?: string | null;
   size?: number | null;
+  charges?: number | null;
   weight?: number;
   tierClass?: number | null;
   attributes?: string[] | Array<{ name: string; value: string }>;
@@ -400,6 +401,21 @@ export function ItemsWikiView({ language, initialCategory, onCategoryChange }: I
                             {item.size !== null && item.size !== undefined && item.size > 0 && (
                               <span className="text-purple-400 text-[10px] font-bold">
                                 {language === 'pt' ? 'Slots' : 'Cap'}: {item.size}
+                              </span>
+                            )}
+                          </div>
+                        ) : item.category === 'training' ? (
+                          <div className="flex flex-col items-center gap-0.5 text-xs">
+                            {item.attack !== null && item.attack !== undefined && item.attack > 0 && (
+                              <span className="text-red-400 font-bold">Atk: {item.attack}</span>
+                            )}
+                            {item.charges !== null && item.charges !== undefined && item.charges > 0 ? (
+                              <span className="text-emerald-400 font-bold">
+                                {language === 'pt' ? 'Cargas' : 'Charges'}: {item.charges.toLocaleString('pt-BR')}
+                              </span>
+                            ) : (
+                              <span className="text-stone-400 text-[10px]">
+                                {language === 'pt' ? 'Base (NPC Sam)' : 'Base (NPC Sam)'}
                               </span>
                             )}
                           </div>

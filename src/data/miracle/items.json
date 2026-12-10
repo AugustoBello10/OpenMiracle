@@ -5167,10 +5167,11 @@
     "attack": 5,
     "defense": null,
     "hands": 1,
-    "weight": 10800,
+    "weight": 0,
     "tierClass": null,
     "attributes": [],
-    "armor": null
+    "armor": null,
+    "charges": 10800
   },
   {
     "id": 7501,
@@ -5181,24 +5182,11 @@
     "attack": 5,
     "defense": null,
     "hands": 1,
-    "weight": 10800,
+    "weight": 0,
     "tierClass": null,
     "attributes": [],
-    "armor": null
-  },
-  {
-    "id": 7503,
-    "name": "Inferno Training Rod",
-    "slug": "inferno_training_rod",
-    "category": "training",
-    "image": "/images/miracle/items/inferno_training_rod_7503.gif",
-    "attack": null,
-    "defense": null,
-    "hands": 1,
-    "weight": 7200,
-    "tierClass": null,
-    "attributes": [],
-    "armor": null
+    "armor": null,
+    "charges": 10800
   },
   {
     "id": 7508,
@@ -5209,10 +5197,11 @@
     "attack": null,
     "defense": null,
     "hands": 1,
-    "weight": 21600,
+    "weight": 0,
     "tierClass": null,
     "attributes": [],
-    "armor": null
+    "armor": null,
+    "charges": 21600
   },
   {
     "id": 8194,
@@ -5223,10 +5212,11 @@
     "attack": 10,
     "defense": null,
     "hands": 1,
-    "weight": 10800,
+    "weight": 0,
     "tierClass": null,
     "attributes": [],
-    "armor": null
+    "armor": null,
+    "charges": 10800
   },
   {
     "id": 7499,
@@ -5237,10 +5227,11 @@
     "attack": 5,
     "defense": null,
     "hands": 1,
-    "weight": 10800,
+    "weight": 0,
     "tierClass": null,
     "attributes": [],
-    "armor": null
+    "armor": null,
+    "charges": 10800
   },
   {
     "id": 7504,
@@ -5248,13 +5239,14 @@
     "slug": "inferno_training_wand",
     "category": "training",
     "image": "/images/miracle/items/inferno_training_wand_7504.gif",
-    "attack": null,
+    "attack": 20,
     "defense": null,
     "hands": 1,
-    "weight": 7200,
+    "weight": 0,
     "tierClass": null,
     "attributes": [],
-    "armor": null
+    "armor": null,
+    "charges": 7200
   },
   {
     "id": 7494,
@@ -5265,10 +5257,11 @@
     "attack": 5,
     "defense": null,
     "hands": 1,
-    "weight": 7200,
+    "weight": 0,
     "tierClass": null,
     "attributes": [],
-    "armor": null
+    "armor": null,
+    "charges": 7200
   },
   {
     "id": 7495,
@@ -5279,24 +5272,11 @@
     "attack": 5,
     "defense": null,
     "hands": 1,
-    "weight": 7200,
+    "weight": 0,
     "tierClass": null,
     "attributes": [],
-    "armor": null
-  },
-  {
-    "id": 7497,
-    "name": "Lightning Training Rod",
-    "slug": "lightning_training_rod",
-    "category": "training",
-    "image": "/images/miracle/items/lightning_training_rod_7497.gif",
-    "attack": null,
-    "defense": null,
-    "hands": 1,
-    "weight": 5400,
-    "tierClass": null,
-    "attributes": [],
-    "armor": null
+    "armor": null,
+    "charges": 7200
   },
   {
     "id": 7507,
@@ -5307,10 +5287,11 @@
     "attack": null,
     "defense": null,
     "hands": 1,
-    "weight": 14400,
+    "weight": 0,
     "tierClass": null,
     "attributes": [],
-    "armor": null
+    "armor": null,
+    "charges": 14400
   },
   {
     "id": 8193,
@@ -5321,10 +5302,11 @@
     "attack": 10,
     "defense": null,
     "hands": 1,
-    "weight": 7200,
+    "weight": 0,
     "tierClass": null,
     "attributes": [],
-    "armor": null
+    "armor": null,
+    "charges": 7200
   },
   {
     "id": 7493,
@@ -5335,10 +5317,11 @@
     "attack": 5,
     "defense": null,
     "hands": 1,
-    "weight": 7200,
+    "weight": 0,
     "tierClass": null,
     "attributes": [],
-    "armor": null
+    "armor": null,
+    "charges": 7200
   },
   {
     "id": 7498,
@@ -5346,13 +5329,14 @@
     "slug": "lightning_training_wand",
     "category": "training",
     "image": "/images/miracle/items/lightning_training_wand_7498.gif",
-    "attack": null,
+    "attack": 20,
     "defense": null,
     "hands": 1,
-    "weight": 5400,
+    "weight": 0,
     "tierClass": null,
     "attributes": [],
-    "armor": null
+    "armor": null,
+    "charges": 5400
   },
   {
     "id": 9597,
@@ -5363,10 +5347,11 @@
     "attack": 5,
     "defense": null,
     "hands": 1,
-    "weight": 21600,
+    "weight": 0,
     "tierClass": null,
     "attributes": [],
-    "armor": null
+    "armor": null,
+    "charges": 14400
   },
   {
     "id": 9598,
@@ -5377,24 +5362,11 @@
     "attack": 5,
     "defense": null,
     "hands": 1,
-    "weight": 21600,
+    "weight": 0,
     "tierClass": null,
     "attributes": [],
-    "armor": null
-  },
-  {
-    "id": 9600,
-    "name": "Shadow Training Rod",
-    "slug": "shadow_training_rod",
-    "category": "training",
-    "image": "/images/miracle/items/shadow_training_rod_9600.gif",
-    "attack": null,
-    "defense": null,
-    "hands": 1,
-    "weight": 14400,
-    "tierClass": null,
-    "attributes": [],
-    "armor": null
+    "armor": null,
+    "charges": 14400
   },
   {
     "id": 9602,
@@ -5405,10 +5377,11 @@
     "attack": null,
     "defense": null,
     "hands": 1,
-    "weight": 43200,
+    "weight": 0,
     "tierClass": null,
     "attributes": [],
-    "armor": null
+    "armor": null,
+    "charges": 28800
   },
   {
     "id": 9596,
@@ -5419,10 +5392,11 @@
     "attack": 10,
     "defense": null,
     "hands": 1,
-    "weight": 21600,
+    "weight": 0,
     "tierClass": null,
     "attributes": [],
-    "armor": null
+    "armor": null,
+    "charges": 14400
   },
   {
     "id": 9599,
@@ -5433,10 +5407,11 @@
     "attack": 5,
     "defense": null,
     "hands": 1,
-    "weight": 21600,
+    "weight": 0,
     "tierClass": null,
     "attributes": [],
-    "armor": null
+    "armor": null,
+    "charges": 14400
   },
   {
     "id": 9601,
@@ -5447,10 +5422,11 @@
     "attack": null,
     "defense": null,
     "hands": 1,
-    "weight": 14400,
+    "weight": 0,
     "tierClass": null,
     "attributes": [],
-    "armor": null
+    "armor": null,
+    "charges": 10800
   },
   {
     "id": 7488,
@@ -5461,10 +5437,11 @@
     "attack": 5,
     "defense": null,
     "hands": 1,
-    "weight": 3600,
+    "weight": 0,
     "tierClass": null,
     "attributes": [],
-    "armor": null
+    "armor": null,
+    "charges": 3600
   },
   {
     "id": 7489,
@@ -5475,24 +5452,11 @@
     "attack": 5,
     "defense": null,
     "hands": 1,
-    "weight": 3600,
+    "weight": 0,
     "tierClass": null,
     "attributes": [],
-    "armor": null
-  },
-  {
-    "id": 7491,
-    "name": "Spark Training Rod",
-    "slug": "spark_training_rod",
-    "category": "training",
-    "image": "/images/miracle/items/spark_training_rod_7491.gif",
-    "attack": null,
-    "defense": null,
-    "hands": 1,
-    "weight": 3600,
-    "tierClass": null,
-    "attributes": [],
-    "armor": null
+    "armor": null,
+    "charges": 3600
   },
   {
     "id": 7506,
@@ -5503,10 +5467,11 @@
     "attack": null,
     "defense": null,
     "hands": 1,
-    "weight": 7200,
+    "weight": 0,
     "tierClass": null,
     "attributes": [],
-    "armor": null
+    "armor": null,
+    "charges": 7200
   },
   {
     "id": 7610,
@@ -5517,10 +5482,11 @@
     "attack": 10,
     "defense": null,
     "hands": 1,
-    "weight": 3600,
+    "weight": 0,
     "tierClass": null,
     "attributes": [],
-    "armor": null
+    "armor": null,
+    "charges": 3600
   },
   {
     "id": 7487,
@@ -5531,10 +5497,11 @@
     "attack": 5,
     "defense": null,
     "hands": 1,
-    "weight": 3600,
+    "weight": 0,
     "tierClass": null,
     "attributes": [],
-    "armor": null
+    "armor": null,
+    "charges": 3600
   },
   {
     "id": 7492,
@@ -5542,13 +5509,14 @@
     "slug": "spark_training_wand",
     "category": "training",
     "image": "/images/miracle/items/spark_training_wand_7492.gif",
-    "attack": null,
+    "attack": 20,
     "defense": null,
     "hands": 1,
-    "weight": 3600,
+    "weight": 0,
     "tierClass": null,
     "attributes": [],
-    "armor": null
+    "armor": null,
+    "charges": 3600
   },
   {
     "id": 7482,
@@ -5562,7 +5530,8 @@
     "weight": 0,
     "tierClass": null,
     "attributes": [],
-    "armor": null
+    "armor": null,
+    "charges": null
   },
   {
     "id": 7483,
@@ -5576,21 +5545,8 @@
     "weight": 0,
     "tierClass": null,
     "attributes": [],
-    "armor": null
-  },
-  {
-    "id": 7485,
-    "name": "Training Rod",
-    "slug": "training_rod",
-    "category": "training",
-    "image": "/images/miracle/items/training_rod_7485.gif",
-    "attack": 10,
-    "defense": null,
-    "hands": 1,
-    "weight": 0,
-    "tierClass": null,
-    "attributes": [],
-    "armor": null
+    "armor": null,
+    "charges": null
   },
   {
     "id": 7505,
@@ -5604,7 +5560,8 @@
     "weight": 0,
     "tierClass": null,
     "attributes": [],
-    "armor": null
+    "armor": null,
+    "charges": null
   },
   {
     "id": 7613,
@@ -5618,7 +5575,8 @@
     "weight": 0,
     "tierClass": null,
     "attributes": [],
-    "armor": null
+    "armor": null,
+    "charges": null
   },
   {
     "id": 7481,
@@ -5632,7 +5590,8 @@
     "weight": 0,
     "tierClass": null,
     "attributes": [],
-    "armor": null
+    "armor": null,
+    "charges": null
   },
   {
     "id": 7486,
@@ -5640,13 +5599,14 @@
     "slug": "training_wand",
     "category": "training",
     "image": "/images/miracle/items/training_wand_7486.gif",
-    "attack": 10,
+    "attack": 5,
     "defense": null,
     "hands": 1,
     "weight": 0,
     "tierClass": null,
     "attributes": [],
-    "armor": null
+    "armor": null,
+    "charges": null
   },
   {
     "id": 2173,

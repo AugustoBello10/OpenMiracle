@@ -71,21 +71,21 @@ export interface TrainingWeapon {
 
 export const TRAINING_WEAPONS_DATA: Record<string, TrainingWeapon[]> = {
   'Melee/Distance': [
-    { name: 'Shadow', reduction: 20, charges: 21600 },
+    { name: 'Shadow', reduction: 20, charges: 14400 },
     { name: 'Inferno', reduction: 20, charges: 10800 },
     { name: 'Lightning', reduction: 15, charges: 7200 },
     { name: 'Spark', reduction: 10, charges: 3600 },
     { name: 'Normal', reduction: 0, charges: 0 },
   ],
   'Magic': [
-    { name: 'Shadow', reduction: 20, charges: 14400 },
+    { name: 'Shadow', reduction: 20, charges: 10800 },
     { name: 'Inferno', reduction: 20, charges: 7200 },
     { name: 'Lightning', reduction: 15, charges: 5400 },
     { name: 'Spark', reduction: 10, charges: 3600 },
     { name: 'Normal', reduction: 0, charges: 0 },
   ],
   'Shielding': [
-    { name: 'Shadow', reduction: 0, charges: 43200 },
+    { name: 'Shadow', reduction: 0, charges: 28800 },
     { name: 'Inferno', reduction: 0, charges: 21600 },
     { name: 'Lightning', reduction: 0, charges: 14400 },
     { name: 'Spark', reduction: 0, charges: 7200 },
